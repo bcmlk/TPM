@@ -170,9 +170,6 @@
     .animate-hero-3 {
       animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
     }
-    .animate-hero-4 {
-      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
-    }
 
     .animate-bg-pan {
       animation: slowZoom 22s ease-in-out infinite;
@@ -246,7 +243,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .animate-hero-1, .animate-hero-2, .animate-hero-3, .animate-hero-4, .animate-bg-pan, .animate-float-glow {
+      .animate-hero-1, .animate-hero-2, .animate-hero-3, .animate-bg-pan, .animate-float-glow {
         animation: none !important;
       }
       .reveal {
@@ -385,22 +382,16 @@
 
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
       <div class="max-w-2xl">
-        <!-- Subtle Glass Eyebrow Pill -->
-        <div class="animate-hero-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white/95 text-xs sm:text-sm font-medium mb-6">
-          <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
-          <span data-i18n="heroBadge">Welcome to Kingdom of Bahrain</span>
-        </div>
-
-        <h1 data-i18n="heroTitle" class="animate-hero-2 text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.12] mb-5">
+        <h1 data-i18n="heroTitle" class="animate-hero-1 text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.12] mb-5">
           Discover Peace, Hope &amp; Faith in Christ
         </h1>
 
-        <p data-i18n="heroSubtitle" class="animate-hero-3 text-base sm:text-lg text-sky-100/90 font-normal leading-relaxed mb-8 max-w-xl">
+        <p data-i18n="heroSubtitle" class="animate-hero-2 text-base sm:text-lg text-sky-100/90 font-normal leading-relaxed mb-8 max-w-xl">
           The Pentecostal Mission (TPM) — Manama, Kingdom of Bahrain. Sharing the timeless Gospel of Jesus Christ with grace, reverence, and love.
         </p>
 
         <!-- Primary & Secondary Pill Buttons -->
-        <div class="animate-hero-4 flex flex-wrap items-center gap-3.5">
+        <div class="animate-hero-3 flex flex-wrap items-center gap-3.5">
           <a
             href="#services"
             data-i18n="btnJoinService"
@@ -852,7 +843,7 @@
           </div>
         </article>
 
-        <!-- Event Card 3: Family & Youth Fellowship -->
+        <!-- Event Card 3: Youth Fellowship -->
         <article class="reveal reveal-delay-3 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
@@ -868,10 +859,10 @@
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
               <h3 data-i18n="event3Title" class="text-lg sm:text-xl font-bold text-tpmNavy mb-2">
-                Family &amp; Youth Fellowship
+                Youth Fellowship
               </h3>
               <p data-i18n="event3Desc" class="text-sm text-slate-600 leading-relaxed mb-4">
-                Encouragement in the Word and meaningful Christian fellowship for families and young adults.
+                Encouragement in the Word and meaningful Christian fellowship for youth.
               </p>
             </div>
             <div class="pt-3 border-t border-tpmBlue/10 flex items-center gap-2 text-xs font-semibold text-tpmBlue">
@@ -1128,7 +1119,6 @@
         navServices: "Services",
         navEvents: "Events",
         navConnect: "Connect",
-        heroBadge: "Welcome to Kingdom of Bahrain",
         heroTitle: "Discover Peace, Hope & Faith in Christ",
         heroSubtitle: "The Pentecostal Mission (TPM) — Manama, Kingdom of Bahrain. Sharing the timeless Gospel of Jesus Christ with grace, reverence, and love.",
         btnJoinService: "Join a Service",
@@ -1177,8 +1167,8 @@
         event2Title: "Special Gospel & Prayer Meeting",
         event2Desc: "Community fellowship, intercessory prayer for Bahrain, and encouragement from Holy Scripture.",
         event3Badge: "Fellowship",
-        event3Title: "Family & Youth Fellowship",
-        event3Desc: "Encouragement in the Word and meaningful Christian fellowship for families and young adults.",
+        event3Title: "Youth Fellowship",
+        event3Desc: "Encouragement in the Word and meaningful Christian fellowship for youth.",
         comingSoonLabel: "Details Coming Soon",
         connectTag: "We Would Love to Hear From You",
         connectHeading: "Stay Connected With TPM Bahrain",
@@ -1197,7 +1187,6 @@
         navServices: "الاجتماعات",
         navEvents: "الفعاليات",
         navConnect: "تواصل معنا",
-        heroBadge: "مرحباً بكم في مملكة البحرين",
         heroTitle: "اكتشف السلام والرجاء والإيمان في المسيح",
         heroSubtitle: "الإرسالية الخمسينية (TPM) — المنامة، مملكة البحرين. نشارك رسالة الإنجيل الخالدة ليسوع المسيح بكل نعمة واحترام ومحبة.",
         btnJoinService: "انضم إلى الاجتماع",
@@ -1246,8 +1235,8 @@
         event2Title: "اجتماع الإنجيل والصلاة الخاص",
         event2Desc: "شركة روحية وصلاة شفاعية من أجل البحرين وتشجيع من الكتاب المقدس.",
         event3Badge: "شركة روحية",
-        event3Title: "اجتماع العائلات والشباب",
-        event3Desc: "تشجيع في الكلمة وشركة مسيحية هادفة للعائلات والشباب.",
+        event3Title: "اجتماع الشباب",
+        event3Desc: "تشجيع في الكلمة وشركة مسيحية هادفة للشباب.",
         comingSoonLabel: "التفاصيل قريباً",
         connectTag: "يسعدنا التواصل معك",
         connectHeading: "ابقَ على تواصل مع TPM البحرين",
@@ -1266,7 +1255,6 @@
         navServices: "ആരാധനകൾ",
         navEvents: "പരിപാടികൾ",
         navConnect: "ബന്ധപ്പെടുക",
-        heroBadge: "ബഹ്‌റൈൻ രാജ്യത്തേക്ക് സ്വാഗതം",
         heroTitle: "ക്രിസ്തുവിൽ സമാധാനവും പ്രത്യാശയും വിശ്വാസവും കണ്ടെത്തുക",
         heroSubtitle: "ദ പെന്തക്കോസ്ത് മിഷൻ (TPM) — മനാമ, ബഹ്‌റൈൻ. കർത്താവായ യേശുക്രിസ്തുവിന്റെ നിത്യസുവിശേഷം സ്നേഹത്തോടും ഭക്തിയോടും കൂടെ പങ്കുവയ്ക്കുന്നു.",
         btnJoinService: "ആരാധനയിൽ പങ്കുചേരുക",
@@ -1315,8 +1303,8 @@
         event2Title: "പ്രത്യേക സുവിശേഷ പ്രാർത്ഥനാ യോഗം",
         event2Desc: "ബഹ്‌റൈൻ രാജ്യത്തിനായുള്ള മധ്യസ്ഥ പ്രാർത്ഥനയും തിരുവചന പ്രബോധനവും.",
         event3Badge: "കൂട്ടായ്മ",
-        event3Title: "കുടുംബ - യുവജന കൂട്ടായ്മ",
-        event3Desc: "കുടുംബങ്ങൾക്കും യുവജനങ്ങൾക്കുമായി വചനത്തിലുള്ള പ്രോത്സാഹനവും ക്രിസ്തീയ കൂട്ടായ്മയും.",
+        event3Title: "യുവജന കൂട്ടായ്മ",
+        event3Desc: "യുവജനങ്ങൾക്കായി വചനത്തിലുള്ള പ്രോത്സാഹനവും ക്രിസ്തീയ കൂട്ടായ്മയും.",
         comingSoonLabel: "വിവരങ്ങൾ ഉടൻ ലഭ്യമാകും",
         connectTag: "നിങ്ങളിൽ നിന്ന് കേൾക്കാൻ ഞങ്ങൾ ആഗ്രഹിക്കുന്നു",
         connectHeading: "TPM ബഹ്‌റൈനുമായി ബന്ധം പുലർത്തുക",
@@ -1335,7 +1323,6 @@
         navServices: "आराधना",
         navEvents: "कार्यक्रम",
         navConnect: "संपर्क करें",
-        heroBadge: "बहरीन साम्राज्य में स्वागत है",
         heroTitle: "मसीह में शांति, आशा और विश्वास पाएं",
         heroSubtitle: "द पेंटेकोस्टल मिशन (TPM) — मनामा, बहरीन साम्राज्य। प्रभु यीशु मसीह के शाश्वत सुसमाचार को अनुग्रह, श्रद्धा और प्रेम के साथ साझा करते हुए।",
         btnJoinService: "आराधना में शामिल हों",
@@ -1384,8 +1371,8 @@
         event2Title: "विशेष सुसमाचार और प्रार्थना सभा",
         event2Desc: "बहरीन के लिए मध्यस्थता प्रार्थना और पवित्र शास्त्र से प्रोत्साहन।",
         event3Badge: "संगति",
-        event3Title: "परिवार और युवा संगति",
-        event3Desc: "परिवारों और युवाओं के लिए वचन में प्रोत्साहन और मसीही संगति।",
+        event3Title: "युवा संगति",
+        event3Desc: "युवाओं के लिए वचन में प्रोत्साहन और मसीही संगति।",
         comingSoonLabel: "विवरण जल्द ही उपलब्ध होगा",
         connectTag: "हम आपसे जुड़ना चाहते हैं",
         connectHeading: "TPM बहरीन से जुड़े रहें",
@@ -1404,7 +1391,6 @@
         navServices: "ఆరాధనలు",
         navEvents: "కార్యక్రమాలు",
         navConnect: "సంప్రదించండి",
-        heroBadge: "బహ్రెయిన్ రాజ్యానికి స్వాగతం",
         heroTitle: "క్రీస్తులో శాంతి, నిరీక్షణ మరియు విశ్వాసాన్ని కనుగొనండి",
         heroSubtitle: "ది పెంతెకొస్తు మిషన్ (TPM) — మనామా, బహ్రెయిన్. ప్రభువైన యేసుక్రీస్తు యొక్క నిత్య సువార్తను కృపతో, భక్తితో మరియు ప్రేమతో పంచుకుంటున్నాము.",
         btnJoinService: "ఆరాధనలో పాల్గొనండి",
@@ -1453,8 +1439,8 @@
         event2Title: "ప్రత్యేక సువార్త & ప్రార్థన కూడిక",
         event2Desc: "బహ్రెయిన్ కోసం విజ్ఞాపన ప్రార్థన మరియు పరిశుద్ధ లేఖనాల నుండి ప్రోత్సాహం.",
         event3Badge: "సహవాసం",
-        event3Title: "కుటుంబ & యువజన సహవాసం",
-        event3Desc: "కుటుంబాలు మరియు యువత కోసం వాక్యంలో ప్రోత్సాహం మరియు క్రైస్తవ సహవాసం.",
+        event3Title: "యువజన సహవాసం",
+        event3Desc: "యువత కోసం వాక్యంలో ప్రోత్సాహం మరియు క్రైస్తవ సహవాసం.",
         comingSoonLabel: "వివరాలు త్వరలో అందుబాటులో ఉంటాయి",
         connectTag: "మీ నుండి వినడానికి మేము ఇష్టపడతాము",
         connectHeading: "TPM బహ్రెయిన్‌తో కనెక్ట్ అయి ఉండండి",
@@ -1473,7 +1459,6 @@
         navServices: "ஆராதனைகள்",
         navEvents: "நிகழ்வுகள்",
         navConnect: "தொடர்பு கொள்ள",
-        heroBadge: "பஹ்ரைன் இராச்சியத்திற்கு வரவேற்கிறோம்",
         heroTitle: "கிறிஸ்துவில் சமாதானம், நம்பிக்கை மற்றும் விசுவாசத்தைக் கண்டடையுங்கள்",
         heroSubtitle: "பெந்தெகொஸ்தே மிஷன் (TPM) — மனாமா, பஹ்ரைன். கர்த்தராகிய இயேசு கிறிஸ்துவின் நித்திய நற்செய்தியை கிருபையோடும் அன்போடும் பகிர்ந்து கொள்கிறோம்.",
         btnJoinService: "ஆராதனையில் இணையுங்கள்",
@@ -1522,8 +1507,8 @@
         event2Title: "சிறப்பு நற்செய்தி & ஜெபக் கூட்டம்",
         event2Desc: "பஹ்ரைன் நாட்டிற்கான பரிந்துரை ஜெபம் மற்றும் வேதாகம உற்சாகப்படுத்தல்.",
         event3Badge: "ஐக்கியம்",
-        event3Title: "குடும்ப & வாலிபர் ஐக்கியம்",
-        event3Desc: "குடும்பங்கள் மற்றும் இளைஞர்களுக்கான வசன ஊக்கப்படுத்தலும் கிறிஸ்தவ ஐக்கியமும்.",
+        event3Title: "வாலிபர் ஐக்கியம்",
+        event3Desc: "இளைஞர்களுக்கான வசன ஊக்கப்படுத்தலும் கிறிஸ்தவ ஐக்கியமும்.",
         comingSoonLabel: "விவரங்கள் விரைவில்",
         connectTag: "உங்களுடன் பேச விரும்புகிறோம்",
         connectHeading: "TPM பஹ்ரைனுடன் இணைந்திருங்கள்",
@@ -1542,7 +1527,6 @@
         navServices: "ਅਰਾਧਨਾ",
         navEvents: "ਸਮਾਗਮ",
         navConnect: "ਸੰਪਰਕ ਕਰੋ",
-        heroBadge: "ਬਹਿਰੀਨ ਰਾਜ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ",
         heroTitle: "ਮਸੀਹ ਵਿੱਚ ਸ਼ਾਂਤੀ, ਉਮੀਦ ਅਤੇ ਵਿਸ਼ਵਾਸ ਪਾਓ",
         heroSubtitle: "ਦ ਪੈਂਟੇਕੋਸਟਲ ਮਿਸ਼ਨ (TPM) — ਮਨਾਮਾ, ਬਹਿਰੀਨ। ਪ੍ਰਭੂ ਯਿਸੂ ਮਸੀਹ ਦੀ ਸਦੀਵੀ ਖੁਸ਼ਖਬਰੀ ਨੂੰ ਕਿਰਪਾ, ਸਤਿਕਾਰ ਅਤੇ ਪਿਆਰ ਨਾਲ ਸਾਂਝਾ ਕਰਦੇ ਹੋਏ।",
         btnJoinService: "ਅਰਾਧਨਾ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
@@ -1591,8 +1575,8 @@
         event2Title: "ਵਿਸ਼ੇਸ਼ ਖੁਸ਼ਖਬਰੀ ਅਤੇ ਪ੍ਰਾਰਥਨਾ ਸਭਾ",
         event2Desc: "ਬਹਿਰੀਨ ਲਈ ਵਿਚੋਲਗੀ ਪ੍ਰਾਰਥਨਾ ਅਤੇ ਪਵਿੱਤਰ ਸ਼ਾਸਤਰ ਤੋਂ ਉਤਸ਼ਾਹ।",
         event3Badge: "ਸੰਗਤ",
-        event3Title: "ਪਰਿਵਾਰ ਅਤੇ ਨੌਜਵਾਨ ਸੰਗਤ",
-        event3Desc: "ਪਰਿਵਾਰਾਂ ਅਤੇ ਨੌਜਵਾਨਾਂ ਲਈ ਬਚਨ ਵਿੱਚ ਉਤਸ਼ਾਹ ਅਤੇ ਮਸੀਹੀ ਸੰਗਤ।",
+        event3Title: "ਨੌਜਵਾਨ ਸੰਗਤ",
+        event3Desc: "ਨੌਜਵਾਨਾਂ ਲਈ ਬਚਨ ਵਿੱਚ ਉਤਸ਼ਾਹ ਅਤੇ ਮਸੀਹੀ ਸੰਗਤ।",
         comingSoonLabel: "ਵੇਰਵੇ ਜਲਦੀ ਆ ਰਹੇ ਹਨ",
         connectTag: "ਅਸੀਂ ਤੁਹਾਡੇ ਤੋਂ ਸੁਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ",
         connectHeading: "TPM ਬਹਿਰੀਨ ਨਾਲ ਜੁੜੇ ਰਹੋ",
@@ -1611,7 +1595,6 @@
         navServices: "आराधना",
         navEvents: "कार्यक्रमहरू",
         navConnect: "सम्पर्क",
-        heroBadge: "बहराइन अधिराज्यमा स्वागत छ",
         heroTitle: "ख्रीष्टमा शान्ति, आशा र विश्वास पत्ता लगाउनुहोस्",
         heroSubtitle: "द पेन्टेकोस्टल मिशन (TPM) — मनामा, बहराइन। प्रभु येशू ख्रीष्टको अनन्त सुसमाचार अनुग्रह, आदर र प्रेमका साथ बाँड्दै।",
         btnJoinService: "आराधनामा सहभागी हुनुहोस्",
@@ -1660,8 +1643,8 @@
         event2Title: "विशेष सुसमाचार र प्रार्थना सभा",
         event2Desc: "बहराइनका लागि मध्यस्थता प्रार्थना र पवित्र धर्मशास्त्रबाट प्रोत्साहन।",
         event3Badge: "सङ्गति",
-        event3Title: "परिवार र युवा सङ्गति",
-        event3Desc: "परिवार र युवाहरूका लागि वचनमा प्रोत्साहन र ख्रीष्टियन सङ्गति।",
+        event3Title: "युवा सङ्गति",
+        event3Desc: "युवाहरूका लागि वचनमा प्रोत्साहन र ख्रीष्टियन सङ्गति।",
         comingSoonLabel: "विवरण चाँडै आउँदैछ",
         connectTag: "हामी तपाईंसँग जोडिन चाहन्छौं",
         connectHeading: "TPM बहराइनसँग जोडिनुहोस्",
@@ -1680,7 +1663,6 @@
         navServices: "නමස්කාරය",
         navEvents: "වැඩසටහන්",
         navConnect: "සම්බන්ධ වන්න",
-        heroBadge: "බහරේන් රාජධානියට සාදරයෙන් පිළිගනිමු",
         heroTitle: "ක්‍රිස්තුස් වහන්සේ තුළ සාමය, බලාපොරොත්තුව සහ ඇදහිල්ල සොයා ගන්න",
         heroSubtitle: "ද පෙන්තකොස්ත මිෂන් (TPM) — මනාමා, බහරේනය. ස්වාමීන් වන යේසුස් ක්‍රිස්තුස් වහන්සේගේ සදාතනික ශුභාරංචිය කරුණාවෙන් හා ප්‍රේමයෙන් බෙදා ගනිමු.",
         btnJoinService: "නමස්කාරයට එක්වන්න",
@@ -1729,8 +1711,8 @@
         event2Title: "විශේෂ ශුභාරංචි සහ යාච්ඤා රැස්වීම",
         event2Desc: "බහරේනය වෙනුවෙන් මැදිහත් යාච්ඤාව සහ ශුද්ධ ලියවිල්ලෙන් දිරිගැන්වීම.",
         event3Badge: "සහභාගිකම",
-        event3Title: "පවුල් සහ තරුණ සහභාගිකම",
-        event3Desc: "පවුල් සහ තරුණ තරුණියන් සඳහා දේව වචනය තුළ දිරිගැන්වීම සහ ක්‍රිස්තියානි සහභාගිකම.",
+        event3Title: "තරුණ සහභාගිකම",
+        event3Desc: "තරුණ තරුණියන් සඳහා දේව වචනය තුළ දිරිගැන්වීම සහ ක්‍රිස්තියානි සහභාගිකම.",
         comingSoonLabel: "විස්තර ළඟදීම",
         connectTag: "ඔබෙන් ඇසීමට අපි කැමැත්තෙමු",
         connectHeading: "TPM බහරේනය සමඟ සම්බන්ධව සිටින්න",
