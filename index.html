@@ -1125,7 +1125,7 @@
     }
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const splashDuration = prefersReducedMotion ? 500 : 2000;
+    const splashDuration = prefersReducedMotion ? 500 : 3500;
     const splashTimeout = setTimeout(hideSplashScreen, splashDuration);
 
     // Allow tap/click on splash screen to skip early if desired
