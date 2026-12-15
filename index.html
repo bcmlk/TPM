@@ -119,6 +119,139 @@
     .verse-fade {
       transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* Smooth Entrance & Scroll-Reveal Animations */
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slowKenBurns {
+      0% {
+        transform: scale(1.03);
+      }
+      50% {
+        transform: scale(1.09);
+      }
+      100% {
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes ambientFloat {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(18px, -22px) scale(1.06);
+      }
+    }
+
+    @keyframes subtlePulseGlow {
+      0%, 100% {
+        box-shadow: 0 10px 25px -5px rgba(58, 128, 214, 0.32);
+      }
+      50% {
+        box-shadow: 0 14px 34px -3px rgba(58, 128, 214, 0.52);
+      }
+    }
+
+    .animate-hero-bg {
+      animation: slowKenBurns 24s ease-in-out infinite;
+    }
+
+    .animate-hero-1 {
+      opacity: 0;
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .animate-hero-2 {
+      opacity: 0;
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+
+    .animate-hero-3 {
+      opacity: 0;
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+
+    .animate-hero-4 {
+      opacity: 0;
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    .animate-ambient-float {
+      animation: ambientFloat 12s ease-in-out infinite;
+    }
+
+    .animate-ambient-float-delayed {
+      animation: ambientFloat 15s ease-in-out 3s infinite reverse;
+    }
+
+    .animate-cta-glow {
+      animation: subtlePulseGlow 3.5s ease-in-out infinite;
+    }
+
+    /* Scroll reveal classes */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.34s; }
+
+    /* Smooth image zoom inside squircle cards */
+    .squircle-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .squircle-card:hover img {
+      transform: scale(1.045);
+    }
+
+    /* Dropdown & Drawer entrance */
+    @keyframes popDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-pop-down {
+      animation: popDown 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-bg, .animate-hero-1, .animate-hero-2, .animate-hero-3, .animate-hero-4,
+      .animate-ambient-float, .animate-ambient-float-delayed, .animate-cta-glow {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="font-sans selection:bg-tpmBlue selection:text-white overflow-x-hidden">
@@ -238,7 +371,7 @@
     <img
       src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=2000&q=80"
       alt="Symbolic wooden cross illuminated by peaceful morning sky"
-      class="absolute inset-0 w-full h-full object-cover object-center opacity-55 scale-105"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-55 animate-hero-bg"
       onerror="this.style.display='none';"
     />
     <!-- Refined Deep Navy & Signature Blue Gradient Overlay for Legibility -->
@@ -248,25 +381,25 @@
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
       <div class="max-w-2xl">
         <!-- Subtle Glass Eyebrow Pill -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white/95 text-xs sm:text-sm font-medium mb-6">
+        <div class="animate-hero-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white/95 text-xs sm:text-sm font-medium mb-6">
           <span class="w-2 h-2 rounded-full bg-sky-300"></span>
           <span data-i18n="heroBadge">Welcome to Kingdom of Bahrain</span>
         </div>
 
-        <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.12] mb-5">
+        <h1 data-i18n="heroTitle" class="animate-hero-2 text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.12] mb-5">
           Discover Peace, Hope &amp; Faith in Christ
         </h1>
 
-        <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-sky-100/90 font-normal leading-relaxed mb-8 max-w-xl">
+        <p data-i18n="heroSubtitle" class="animate-hero-3 text-base sm:text-lg text-sky-100/90 font-normal leading-relaxed mb-8 max-w-xl">
           The Pentecostal Mission (TPM) — Manama, Kingdom of Bahrain. Sharing the timeless Gospel of Jesus Christ with grace, reverence, and love.
         </p>
 
         <!-- Primary & Secondary Pill Buttons -->
-        <div class="flex flex-wrap items-center gap-3.5">
+        <div class="animate-hero-4 flex flex-wrap items-center gap-3.5">
           <a
             href="#services"
             data-i18n="btnJoinService"
-            class="pill-btn inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white text-sm sm:text-base font-semibold shadow-lg shadow-tpmBlue/30"
+            class="pill-btn animate-cta-glow inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white text-sm sm:text-base font-semibold shadow-lg shadow-tpmBlue/30"
           >
             Join a Service
           </a>
@@ -289,7 +422,7 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-16 sm:space-y-24">
 
       <!-- BLOCK 1: Text Left, Squircle Symbolic Bible Image Right -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-5">
           <span data-i18n="about1Tag" class="inline-block text-xs font-bold uppercase tracking-widest text-tpmBlue">
             Who We Are
@@ -328,7 +461,7 @@
       </div>
 
       <!-- BLOCK 2: Squircle Symbolic Candles/Cross Image Left, Text Right -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 order-2 lg:order-1">
           <div class="squircle-card overflow-hidden bg-tpmIce border border-tpmBlue/15 shadow-lg aspect-[16/10] relative">
             <!-- Symbolic Glowing Candles & Peaceful Light (No people, no church building) -->
@@ -389,7 +522,7 @@
         tabindex="0"
         aria-roledescription="carousel"
         aria-label="King James Version Bible Verses"
-        class="liquid-glass-ice squircle-card relative px-6 py-10 sm:px-14 sm:py-12 text-center select-none"
+        class="reveal-on-scroll liquid-glass-ice squircle-card relative px-6 py-10 sm:px-14 sm:py-12 text-center select-none"
       >
         <!-- Subtle Pause Status Indicator Pill (Top Right) -->
         <div class="flex items-center justify-between mb-4">
@@ -455,8 +588,8 @@
   <!-- ===================================================================== -->
   <section id="services" class="py-16 sm:py-24 bg-tpmNavy text-white relative overflow-hidden">
     <!-- Subtle Ambient Blue Light Glow -->
-    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tpmBlue/20 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
+    <div class="animate-ambient-float absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tpmBlue/25 blur-3xl pointer-events-none"></div>
+    <div class="animate-ambient-float-delayed absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -475,7 +608,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         
         <!-- Card 1: Worship Service Timings (Clean editable placeholders) -->
-        <div class="liquid-glass-dark squircle-card p-7 sm:p-9 flex flex-col justify-between">
+        <div class="reveal-on-scroll reveal-delay-1 liquid-glass-dark squircle-card p-7 sm:p-9 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-tpmBlue/30 border border-sky-300/30 flex items-center justify-center mb-6">
               <svg class="w-6 h-6 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -511,12 +644,12 @@
           </div>
 
           <p data-i18n="scheduleDisclaimer" class="text-xs text-sky-200/70 mt-6">
-            * Please call or message us on WhatsApp to confirm special gathering times.
+            * Please call or email us at bah.ntc@gmail.com to confirm special gathering times.
           </p>
         </div>
 
         <!-- Card 2: Exact Manama Location & Direct Contact -->
-        <div class="liquid-glass-dark squircle-card p-7 sm:p-9 flex flex-col justify-between">
+        <div class="reveal-on-scroll reveal-delay-2 liquid-glass-dark squircle-card p-7 sm:p-9 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-tpmBlue/30 border border-sky-300/30 flex items-center justify-center mb-6">
               <svg class="w-6 h-6 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -537,10 +670,16 @@
               </div>
 
               <div class="p-4 rounded-2xl bg-white/8 border border-white/10">
-                <p data-i18n="phoneLabel" class="text-xs uppercase tracking-wider text-sky-300 font-semibold mb-1">Telephone &amp; WhatsApp</p>
-                <a href="tel:+97317276852" dir="ltr" class="inline-block text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition-colors">
-                  +973 1727 6852
-                </a>
+                <p data-i18n="phoneLabel" class="text-xs uppercase tracking-wider text-sky-300 font-semibold mb-1">Telephone &amp; Email</p>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                  <a href="tel:+97317276852" dir="ltr" class="inline-block text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition-colors">
+                    +973 1727 6852
+                  </a>
+                  <span class="hidden sm:inline text-sky-300/50">•</span>
+                  <a href="mailto:bah.ntc@gmail.com" dir="ltr" class="inline-block text-sm sm:text-base font-medium text-sky-200 hover:text-white transition-colors">
+                    bah.ntc@gmail.com
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -560,13 +699,13 @@
             </a>
 
             <a
-              href="https://wa.me/97317276852"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="btnWhatsApp"
+              href="mailto:bah.ntc@gmail.com"
               class="pill-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white font-semibold text-sm shadow-md"
             >
-              <span>WhatsApp</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="btnEmail">Email Us</span>
             </a>
           </div>
         </div>
@@ -592,7 +731,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
         
         <!-- Event Card 1: New Year Service -->
-        <article class="squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
+        <article class="reveal-on-scroll reveal-delay-1 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
               src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80"
@@ -623,7 +762,7 @@
         </article>
 
         <!-- Event Card 2: Special Gospel & Prayer Meeting -->
-        <article class="squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
+        <article class="reveal-on-scroll reveal-delay-2 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
               src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=900&q=80"
@@ -655,7 +794,7 @@
         </article>
 
         <!-- Event Card 3: Family & Youth Fellowship -->
-        <article class="squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
+        <article class="reveal-on-scroll reveal-delay-3 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
               src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=900&q=80"
@@ -695,7 +834,7 @@
   <!-- ===================================================================== -->
   <section id="connect" class="py-14 sm:py-20 bg-tpmIceSoft border-t border-tpmBlue/10">
     <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
-      <div class="liquid-glass-ice squircle-card p-8 sm:p-12">
+      <div class="reveal-on-scroll liquid-glass-ice squircle-card p-8 sm:p-12">
         <span data-i18n="connectTag" class="inline-block text-xs font-bold uppercase tracking-widest text-tpmBlue mb-2">
           We Would Love to Hear From You
         </span>
@@ -703,21 +842,19 @@
           Stay Connected With TPM Bahrain
         </h2>
         <p data-i18n="connectSub" class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto mb-8">
-          Have a prayer request or a question after visiting our event stall? Reach out directly via WhatsApp, phone call, or visit us in Manama.
+          Have a prayer request or a question after visiting our event stall? Reach out directly via email (bah.ntc@gmail.com), phone call, or visit us in Manama.
         </p>
 
         <!-- Action Pills -->
         <div class="flex flex-wrap items-center justify-center gap-3.5">
           <a
-            href="https://wa.me/97317276852"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:bah.ntc@gmail.com"
             class="pill-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white font-semibold text-sm shadow-md shadow-tpmBlue/25"
           >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            <span data-i18n="btnWhatsAppChat">Chat on WhatsApp</span>
+            <span data-i18n="btnEmailAction">Email bah.ntc@gmail.com</span>
           </a>
 
           <a
@@ -766,7 +903,7 @@
         </div>
         <div>
           <p data-i18n="footerTitle" class="text-sm font-bold text-tpmNavy">The Pentecostal Mission (TPM) — Bahrain</p>
-          <p class="text-xs text-slate-500">Villa 4, Rd 2801, Manama, Bahrain • +973 1727 6852</p>
+          <p class="text-xs text-slate-500">Villa 4, Rd 2801, Manama, Bahrain • +973 1727 6852 • bah.ntc@gmail.com</p>
         </div>
       </div>
 
@@ -937,12 +1074,12 @@
         sundayServiceTitle: "Sunday Evening Service",
         sundayServiceNote: "Prayer & Bible Study",
         sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* Please call or message us on WhatsApp to confirm special gathering times.",
+        scheduleDisclaimer: "* Please call or email us at bah.ntc@gmail.com to confirm special gathering times.",
         locationCardTitle: "Manama Sanctuary Location",
         addressLabel: "Address",
-        phoneLabel: "Telephone & WhatsApp",
+        phoneLabel: "Telephone & Email",
         btnGetDirections: "Get Directions",
-        btnWhatsApp: "WhatsApp",
+        btnEmail: "Email එවන්න",
         eventsTag: "Fellowship Calendar",
         eventsHeading: "Upcoming Events",
         event1Badge: "Special Service",
@@ -957,8 +1094,8 @@
         comingSoonLabel: "Details Coming Soon",
         connectTag: "We Would Love to Hear From You",
         connectHeading: "Stay Connected With TPM Bahrain",
-        connectSub: "Have a prayer request or a question after visiting our event stall? Reach out directly via WhatsApp, phone call, or visit us in Manama.",
-        btnWhatsAppChat: "Chat on WhatsApp",
+        connectSub: "Have a prayer request or a question after visiting our event stall? Reach out directly via email (bah.ntc@gmail.com), phone call, or visit us in Manama.",
+        btnEmailAction: "Email bah.ntc@gmail.com",
         btnOpenMap: "Google Maps",
         footerTitle: "The Pentecostal Mission (TPM) — Bahrain",
         footerCopy: "© 2026 The Pentecostal Mission (TPM). All rights reserved."
@@ -997,12 +1134,12 @@
         sundayServiceTitle: "اجتماع مساء الأحد",
         sundayServiceNote: "صلاة ودراسة الكتاب المقدس",
         sundayServiceTime: "6:30 مساءً",
-        scheduleDisclaimer: "* يرجى الاتصال أو مراسلتنا عبر واتساب لتأكيد أوقات الاجتماعات الخاصة.",
+        scheduleDisclaimer: "* يرجى الاتصال أو مراسلتنا عبر البريد الإلكتروني bah.ntc@gmail.com لتأكيد أوقات الاجتماعات الخاصة.",
         locationCardTitle: "موقع الكنيسة في المنامة",
         addressLabel: "العنوان",
-        phoneLabel: "الهاتف وواتساب",
+        phoneLabel: "الهاتف والبريد الإلكتروني",
         btnGetDirections: "الاتجاهات",
-        btnWhatsApp: "واتساب",
+        btnEmail: "راسلنا عبر البريد",
         eventsTag: "تقويم الاجتماعات",
         eventsHeading: "الفعاليات القادمة",
         event1Badge: "اجتماع خاص",
@@ -1017,8 +1154,8 @@
         comingSoonLabel: "التفاصيل قريباً",
         connectTag: "يسعدنا التواصل معك",
         connectHeading: "ابقَ على تواصل مع TPM البحرين",
-        connectSub: "هل لديك طلب صلاة أو استفسار بعد زيارتك لجناحنا في الفعالية؟ تواصل معنا مباشرة عبر واتساب أو الهاتف.",
-        btnWhatsAppChat: "تحدث عبر واتساب",
+        connectSub: "هل لديك طلب صلاة أو استفسار بعد زيارتك لجناحنا في الفعالية؟ تواصل معنا مباشرة عبر البريد الإلكتروني (bah.ntc@gmail.com) أو الهاتف.",
+        btnEmailAction: "راسلنا: bah.ntc@gmail.com",
         btnOpenMap: "خرائط جوجل",
         footerTitle: "الإرسالية الخمسينية (TPM) — البحرين",
         footerCopy: "© 2026 الإرسالية الخمسينية (TPM). جميع الحقوق محفوظة."
@@ -1057,12 +1194,12 @@
         sundayServiceTitle: "ഞായറാഴ്ച വൈകുന്നേരം യോഗം",
         sundayServiceNote: "പ്രാർത്ഥനയും ബൈബിൾ പഠനവും",
         sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* പ്രത്യേക യോഗങ്ങളുടെ സമയം ഉറപ്പുവരുത്താൻ ദയവായി വിളിക്കുകയോ വാട്സ്ആപ്പ് ചെയ്യുകയോ ചെയ്യുക.",
+        scheduleDisclaimer: "* പ്രത്യേക യോഗങ്ങളുടെ സമയം ഉറപ്പുവരുത്താൻ ദയവായി വിളിക്കുകയോ bah.ntc@gmail.com എന്ന ഇമെയിലിൽ ബന്ധപ്പെടുകയോ ചെയ്യുക.",
         locationCardTitle: "മനാമ ആരാധനാലയ വിലാസം",
         addressLabel: "വിലാസം",
-        phoneLabel: "ഫോൺ & വാട്സ്ആപ്പ്",
+        phoneLabel: "ഫോൺ & ഇമെയിൽ",
         btnGetDirections: "വഴി കണ്ടെത്തുക",
-        btnWhatsApp: "വാട്സ്ആപ്പ്",
+        btnEmail: "ഇമെയിൽ അയക്കുക",
         eventsTag: "സഭാ കലണ്ടർ",
         eventsHeading: "വരാനിരിക്കുന്ന പരിപാടികൾ",
         event1Badge: "പ്രത്യേക ആരാധന",
@@ -1077,8 +1214,8 @@
         comingSoonLabel: "വിവരങ്ങൾ ഉടൻ ലഭ്യമാകും",
         connectTag: "നിങ്ങളിൽ നിന്ന് കേൾക്കാൻ ഞങ്ങൾ ആഗ്രഹിക്കുന്നു",
         connectHeading: "TPM ബഹ്‌റൈനുമായി ബന്ധം പുലർത്തുക",
-        connectSub: "ഞങ്ങളുടെ സ്റ്റാൾ സന്ദർശിച്ച ശേഷം പ്രാർത്ഥനാ വിഷയങ്ങളോ സംശയങ്ങളോ ഉണ്ടോ? വാട്സ്ആപ്പ് വഴിയോ ഫോൺ വഴിയോ നേരിട്ട് ബന്ധപ്പെടുക.",
-        btnWhatsAppChat: "വാട്സ്ആപ്പിൽ സംസാരിക്കുക",
+        connectSub: "ഞങ്ങളുടെ സ്റ്റാൾ സന്ദർശിച്ച ശേഷം പ്രാർത്ഥനാ വിഷയങ്ങളോ സംശയങ്ങളോ ഉണ്ടോ? ഇമെയിൽ (bah.ntc@gmail.com) വഴിയോ ഫോൺ വഴിയോ നേരിട്ട് ബന്ധപ്പെടുക.",
+        btnEmailAction: "ഇമെയിൽ: bah.ntc@gmail.com",
         btnOpenMap: "ഗൂഗിൾ മാപ്പ്",
         footerTitle: "ദ പെന്തക്കോസ്ത് മിഷൻ (TPM) — ബഹ്‌റൈൻ",
         footerCopy: "© 2026 ദ പെന്തക്കോസ്ത് മിഷൻ (TPM). എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം."
@@ -1117,12 +1254,12 @@
         sundayServiceTitle: "रविवार शाम की सभा",
         sundayServiceNote: "प्रार्थना और बाइबल अध्ययन",
         sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* विशेष सभाओं के समय की पुष्टि के लिए कृपया कॉल या व्हाट्सएप करें।",
+        scheduleDisclaimer: "* विशेष सभाओं के समय की पुष्टि के लिए कृपया कॉल या bah.ntc@gmail.com पर ईमेल करें।",
         locationCardTitle: "मनामा आराधनालय का स्थान",
         addressLabel: "पता",
-        phoneLabel: "टेलीफोन और व्हाट्सएप",
+        phoneLabel: "टेलीफोन और ईमेल",
         btnGetDirections: "दिशा-निर्देश प्राप्त करें",
-        btnWhatsApp: "व्हाट्सएप",
+        btnEmail: "इमेल गर्नुहोस्",
         eventsTag: "संगति कैलेंडर",
         eventsHeading: "आगामी कार्यक्रम",
         event1Badge: "विशेष आराधना",
@@ -1137,8 +1274,8 @@
         comingSoonLabel: "विवरण जल्द ही उपलब्ध होगा",
         connectTag: "हम आपसे जुड़ना चाहते हैं",
         connectHeading: "TPM बहरीन से जुड़े रहें",
-        connectSub: "हमारे स्टॉल पर आने के बाद कोई प्रार्थना निवेदन या प्रश्न है? व्हाट्सएप या फोन कॉल के माध्यम से सीधे संपर्क करें।",
-        btnWhatsAppChat: "व्हाट्सएप पर चैट करें",
+        connectSub: "हमारे स्टॉल पर आने के बाद कोई प्रार्थना निवेदन या प्रश्न है? ईमेल (bah.ntc@gmail.com) या फोन कॉल के माध्यम से सीधे संपर्क करें।",
+        btnEmailAction: "ईमेल: bah.ntc@gmail.com",
         btnOpenMap: "गूगल मैप्स",
         footerTitle: "द पेंटेकोस्टल मिशन (TPM) — बहरीन",
         footerCopy: "© 2026 द पेंटेकोस्टल मिशन (TPM). सर्वाधिकार सुरक्षित।"
@@ -1177,12 +1314,12 @@
         sundayServiceTitle: "ఆదివారం సాయంత్రం కూడిక",
         sundayServiceNote: "ప్రార్థన & బైబిల్ అధ్యయనం",
         sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* ప్రత్యేక కూడికల సమయాలను నిర్ధారించుకోవడానికి దయచేసి కాల్ లేదా వాట్సాప్ చేయండి.",
+        scheduleDisclaimer: "* ప్రత్యేక కూడికల సమయాలను నిర్ధారించుకోవడానికి దయచేసి కాల్ లేదా bah.ntc@gmail.com కు ఇమెయిల్ చేయండి.",
         locationCardTitle: "మనామా ఆరాధన స్థలం",
         addressLabel: "చిరునామా",
-        phoneLabel: "ఫోన్ & వాట్సాప్",
+        phoneLabel: "ఫోన్ & ఇమెయిల్",
         btnGetDirections: "దిశలను పొందండి",
-        btnWhatsApp: "వాట్సాప్",
+        btnEmail: "ఇమెయిల్ పంపండి",
         eventsTag: "సహవాస క్యాలెండర్",
         eventsHeading: "రాబోయే కార్యక్రమాలు",
         event1Badge: "ప్రత్యేక ఆరాధన",
@@ -1197,8 +1334,8 @@
         comingSoonLabel: "వివరాలు త్వరలో అందుబాటులో ఉంటాయి",
         connectTag: "మీ నుండి వినడానికి మేము ఇష్టపడతాము",
         connectHeading: "TPM బహ్రెయిన్‌తో కనెక్ట్ అయి ఉండండి",
-        connectSub: "మా స్టాల్‌ను సందర్శించిన తర్వాత ప్రార్థన అభ్యర్థన లేదా సందేహం ఉందా? వాట్సాప్ లేదా ఫోన్ ద్వారా నేరుగా సంప్రదించండి.",
-        btnWhatsAppChat: "వాట్సాప్‌లో చాట్ చేయండి",
+        connectSub: "మా స్టాల్‌ను సందర్శించిన తర్వాత ప్రార్థన అభ్యర్థన లేదా సందేహం ఉందా? ఇమెయిల్ (bah.ntc@gmail.com) లేదా ఫోన్ ద్వారా నేరుగా సంప్రదించండి.",
+        btnEmailAction: "ఇమెయిల్: bah.ntc@gmail.com",
         btnOpenMap: "గూగుల్ మ్యాప్స్",
         footerTitle: "ది పెంతెకొస్తు మిషన్ (TPM) — బహ్రెయిన్",
         footerCopy: "© 2026 ది పెంతెకొస్తు మిషన్ (TPM). సర్వ హక్కులు ప్రత్యేకించబడినవి."
@@ -1237,12 +1374,12 @@
         sundayServiceTitle: "ஞாயிற்றுக்கிழமை மாலை கூட்டம்",
         sundayServiceNote: "ஜெபம் & வேத பாடம்",
         sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* சிறப்புக் கூட்டங்களின் நேரங்களை உறுதிப்படுத்த தொலைபேசி அல்லது வாட்ஸ்அப் மூலம் தொடர்பு கொள்ளவும்.",
+        scheduleDisclaimer: "* சிறப்புக் கூட்டங்களின் நேரங்களை உறுதிப்படுத்த தொலைபேசி அல்லது bah.ntc@gmail.com என்ற மின்னஞ்சல் மூலம் தொடர்பு கொள்ளவும்.",
         locationCardTitle: "மனாமா ஆலய முகவரி",
         addressLabel: "முகவரி",
-        phoneLabel: "தொலைபேசி & வாட்ஸ்அப்",
+        phoneLabel: "தொலைபேசி & மின்னஞ்சல்",
         btnGetDirections: "வழிகாட்டுதல் பெறுக",
-        btnWhatsApp: "வாட்ஸ்அப்",
+        btnEmail: "மின்னஞ்சல் அனுப்புக",
         eventsTag: "நிகழ்வுகள் நாட்காட்டி",
         eventsHeading: "வரவிருக்கும் நிகழ்வுகள்",
         event1Badge: "சிறப்பு ஆராதனை",
@@ -1257,8 +1394,8 @@
         comingSoonLabel: "விவரங்கள் விரைவில்",
         connectTag: "உங்களுடன் பேச விரும்புகிறோம்",
         connectHeading: "TPM பஹ்ரைனுடன் இணைந்திருங்கள்",
-        connectSub: "எங்கள் அரங்கிற்கு வருகை தந்த பிறகு ஜெப விண்ணப்பம் அல்லது கேள்வி உள்ளதா? வாட்ஸ்அப் அல்லது தொலைபேசி மூலம் நேரடியாகத் தொடர்பு கொள்ளவும்.",
-        btnWhatsAppChat: "வாட்ஸ்அப்பில் பேசவும்",
+        connectSub: "எங்கள் அரங்கிற்கு வருகை தந்த பிறகு ஜெப விண்ணப்பம் அல்லது கேள்வி உள்ளதா? மின்னஞ்சல் (bah.ntc@gmail.com) அல்லது தொலைபேசி மூலம் நேரடியாகத் தொடர்பு கொள்ளவும்.",
+        btnEmailAction: "மின்னஞ்சல்: bah.ntc@gmail.com",
         btnOpenMap: "கூகுள் மேப்ஸ்",
         footerTitle: "பெந்தெகொஸ்தே மிஷன் (TPM) — பஹ்ரைன்",
         footerCopy: "© 2026 பெந்தெகொஸ்தே மிஷன் (TPM). அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
@@ -1297,12 +1434,12 @@
         sundayServiceTitle: "ਐਤਵਾਰ ਸ਼ਾਮ ਦੀ ਸਭਾ",
         sundayServiceNote: "ਪ੍ਰਾਰਥਨਾ ਅਤੇ ਬਾਈਬਲ ਅਧਿਐਨ",
         sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* ਵਿਸ਼ੇਸ਼ ਇਕੱਠਾਂ ਦੇ ਸਮੇਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਕਾਲ ਜਾਂ ਵਟਸਐਪ ਕਰੋ।",
+        scheduleDisclaimer: "* ਵਿਸ਼ੇਸ਼ ਇਕੱਠਾਂ ਦੇ ਸਮੇਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਕਾਲ ਜਾਂ bah.ntc@gmail.com 'ਤੇ ਈਮੇਲ ਕਰੋ।",
         locationCardTitle: "ਮਨਾਮਾ ਅਰਾਧਨਾ ਸਥਾਨ",
         addressLabel: "ਪਤਾ",
-        phoneLabel: "ਟੈਲੀਫ਼ੋਨ ਅਤੇ ਵਟਸਐਪ",
+        phoneLabel: "ਟੈਲੀਫ਼ੋਨ ਅਤੇ ਈਮੇਲ",
         btnGetDirections: "ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ ਲਓ",
-        btnWhatsApp: "ਵਟਸਐਪ",
+        btnEmail: "ਈਮੇਲ ਕਰੋ",
         eventsTag: "ਸੰਗਤ ਕੈਲੰਡਰ",
         eventsHeading: "ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ",
         event1Badge: "ਵਿਸ਼ੇਸ਼ ਸੇਵਾ",
@@ -1317,8 +1454,8 @@
         comingSoonLabel: "ਵੇਰਵੇ ਜਲਦੀ ਆ ਰਹੇ ਹਨ",
         connectTag: "ਅਸੀਂ ਤੁਹਾਡੇ ਤੋਂ ਸੁਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ",
         connectHeading: "TPM ਬਹਿਰੀਨ ਨਾਲ ਜੁੜੇ ਰਹੋ",
-        connectSub: "ਸਾਡੇ ਸਟਾਲ 'ਤੇ ਆਉਣ ਤੋਂ ਬਾਅਦ ਕੋਈ ਪ੍ਰਾਰਥਨਾ ਬੇਨਤੀ ਜਾਂ ਸਵਾਲ ਹੈ? ਵਟਸਐਪ ਜਾਂ ਫ਼ੋਨ ਕਾਲ ਰਾਹੀਂ ਸਿੱਧਾ ਸੰਪਰਕ ਕਰੋ।",
-        btnWhatsAppChat: "ਵਟਸਐਪ 'ਤੇ ਗੱਲ ਕਰੋ",
+        connectSub: "ਸਾਡੇ ਸਟਾਲ 'ਤੇ ਆਉਣ ਤੋਂ ਬਾਅਦ ਕੋਈ ਪ੍ਰਾਰਥਨਾ ਬੇਨਤੀ ਜਾਂ ਸਵਾਲ ਹੈ? ਈਮੇਲ (bah.ntc@gmail.com) ਜਾਂ ਫ਼ੋਨ ਕਾਲ ਰਾਹੀਂ ਸਿੱਧਾ ਸੰਪਰਕ ਕਰੋ।",
+        btnEmailAction: "ਈਮੇਲ: bah.ntc@gmail.com",
         btnOpenMap: "ਗੂਗਲ ਮੈਪਸ",
         footerTitle: "ਦ ਪੈਂਟੇਕੋਸਟਲ ਮਿਸ਼ਨ (TPM) — ਬਹਿਰੀਨ",
         footerCopy: "© 2026 ਦ ਪੈਂਟੇਕੋਸਟਲ ਮਿਸ਼ਨ (TPM). ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"
@@ -1357,12 +1494,12 @@
         sundayServiceTitle: "आइतबार साँझको सभा",
         sundayServiceNote: "प्रार्थना र बाइबल अध्ययन",
         sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* विशेष सभाहरूको समय पुष्टि गर्न कृपया फोन वा व्हाट्सएप गर्नुहोस्।",
+        scheduleDisclaimer: "* विशेष सभाहरूको समय पुष्टि गर्न कृपया फोन वा bah.ntc@gmail.com मा इमेल गर्नुहोस्।",
         locationCardTitle: "मनामा आराधना स्थान",
         addressLabel: "ठेगाना",
-        phoneLabel: "टेलिफोन र व्हाट्सएप",
+        phoneLabel: "टेलिफोन र इमेल",
         btnGetDirections: "दिशा प्राप्त गर्नुहोस्",
-        btnWhatsApp: "व्हाट्सएप",
+        btnEmail: "इमेल गर्नुहोस्",
         eventsTag: "सङ्गति पात्रो",
         eventsHeading: "आगामी कार्यक्रमहरू",
         event1Badge: "विशेष सेवा",
@@ -1377,8 +1514,8 @@
         comingSoonLabel: "विवरण चाँडै आउँदैछ",
         connectTag: "हामी तपाईंसँग जोडिन चाहन्छौं",
         connectHeading: "TPM बहराइनसँग जोडिनुहोस्",
-        connectSub: "हाम्रो स्टल भ्रमण गरेपछि कुनै प्रार्थना अनुरोध वा प्रश्न छ? व्हाट्सएप वा फोन कलमार्फत सिधै सम्पर्क गर्नुहोस्।",
-        btnWhatsAppChat: "व्हाट्सएपमा कुरा गर्नुहोस्",
+        connectSub: "हाम्रो स्टल भ्रमण गरेपछि कुनै प्रार्थना अनुरोध वा प्रश्न छ? इमेल (bah.ntc@gmail.com) वा फोन कलमार्फत सिधै सम्पर्क गर्नुहोस्।",
+        btnEmailAction: "इमेल: bah.ntc@gmail.com",
         btnOpenMap: "गुगल म्याप्स",
         footerTitle: "द पेन्टेकोस्टल मिशन (TPM) — बहराइन",
         footerCopy: "© 2026 द पेन्टेकोस्टल मिशन (TPM). सर्वाधिकार सुरक्षित।"
@@ -1417,12 +1554,12 @@
         sundayServiceTitle: "ඉරිදා සවස රැස්වීම",
         sundayServiceNote: "යාච්ඤාව සහ බයිබල් අධ්‍යයනය",
         sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* විශේෂ රැස්වීම් වේලාවන් තහවුරු කර ගැනීමට කරුණාකර අමතන්න හෝ WhatsApp පණිවිඩයක් එවන්න.",
+        scheduleDisclaimer: "* විශේෂ රැස්වීම් වේලාවන් තහවුරු කර ගැනීමට කරුණාකර අමතන්න හෝ bah.ntc@gmail.com වෙත විද්‍යුත් තැපෑලක් (Email) එවන්න.",
         locationCardTitle: "මනාමා නමස්කාර ස්ථානය",
         addressLabel: "ලිපිනය",
-        phoneLabel: "දුරකථන සහ WhatsApp",
+        phoneLabel: "දුරකථන සහ විද්‍යුත් තැපෑල (Email)",
         btnGetDirections: "මාර්ගය ලබා ගන්න",
-        btnWhatsApp: "WhatsApp",
+        btnEmail: "Email එවන්න",
         eventsTag: "සහභාගිකම් දින දර්ශනය",
         eventsHeading: "ඉදිරි වැඩසටහන්",
         event1Badge: "විශේෂ මෙහෙය",
@@ -1437,8 +1574,8 @@
         comingSoonLabel: "විස්තර ළඟදීම",
         connectTag: "ඔබෙන් ඇසීමට අපි කැමැත්තෙමු",
         connectHeading: "TPM බහරේනය සමඟ සම්බන්ධව සිටින්න",
-        connectSub: "අපගේ ප්‍රදර්ශන කුටියට පැමිණීමෙන් පසු යාච්ඤා ඉල්ලීමක් හෝ ප්‍රශ්නයක් තිබේද? WhatsApp හෝ දුරකථනයෙන් සෘජුවම සම්බන්ධ වන්න.",
-        btnWhatsAppChat: "WhatsApp හරහා කතා කරන්න",
+        connectSub: "අපගේ ප්‍රදර්ශන කුටියට පැමිණීමෙන් පසු යාච්ඤා ඉල්ලීමක් හෝ ප්‍රශ්නයක් තිබේද? විද්‍යුත් තැපෑල (bah.ntc@gmail.com) හෝ දුරකථනයෙන් සෘජුවම සම්බන්ධ වන්න.",
+        btnEmailAction: "Email: bah.ntc@gmail.com",
         btnOpenMap: "ගූගල් සිතියම",
         footerTitle: "ද පෙන්තකොස්ත මිෂන් (TPM) — බහරේනය",
         footerCopy: "© 2026 ද පෙන්තකොස්ත මිෂන් (TPM). සියලුම හිමිකම් ඇවිරිණි."
@@ -1497,6 +1634,7 @@
       const isHidden = langMenu.classList.contains('hidden');
       if (isHidden) {
         langMenu.classList.remove('hidden');
+        langMenu.classList.add('animate-pop-down');
         langToggleBtn.setAttribute('aria-expanded', 'true');
         langChevron.classList.add('rotate-180');
       } else {
@@ -1538,6 +1676,7 @@
       e.stopPropagation();
       const isClosed = mobileDrawer.classList.contains('hidden');
       mobileDrawer.classList.toggle('hidden');
+      if (isClosed) mobileDrawer.classList.add('animate-pop-down');
       menuIconOpen.classList.toggle('hidden', !isClosed);
       menuIconClose.classList.toggle('hidden', isClosed);
       mobileMenuBtn.setAttribute('aria-expanded', String(isClosed));
@@ -1561,6 +1700,23 @@
 
     // Initialize default English UI & language menu
     buildLanguageMenu();
+
+    // IntersectionObserver for smooth scroll-reveal animations
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('is-visible'));
+    }
   </script>
 </body>
 </html>
