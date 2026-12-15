@@ -71,6 +71,12 @@
       -webkit-backdrop-filter: blur(20px) saturate(175%);
       border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 8px 32px -6px rgba(22, 58, 99, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      transition: box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    .liquid-glass.scrolled {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 245, 252, 0.88) 100%);
+      box-shadow: 0 12px 36px -6px rgba(22, 58, 99, 0.16), inset 0 1px 1px rgba(255, 255, 255, 1);
     }
 
     /* Dark Navy Liquid Glass for Services Band */
@@ -94,25 +100,25 @@
     /* Smooth Squircle Card Lift Micro-Animation */
     .squircle-card {
       border-radius: 28px;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
     }
 
     .squircle-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 22px 44px -12px rgba(22, 58, 99, 0.14);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px -12px rgba(22, 58, 99, 0.16);
     }
 
     /* Pill Button Tactile Micro-Animation */
     .pill-btn {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
     .pill-btn:hover {
-      transform: translateY(-1.5px) scale(1.015);
+      transform: translateY(-2px) scale(1.02);
     }
 
     .pill-btn:active {
-      transform: scale(0.985);
+      transform: scale(0.98);
     }
 
     /* Fade transition for KJV Scripture slides */
@@ -120,11 +126,11 @@
       transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Smooth Entrance & Scroll-Reveal Animations */
+    /* Hero Entrance & Ambient Motion Keyframes */
     @keyframes heroFadeUp {
       0% {
         opacity: 0;
-        transform: translateY(24px);
+        transform: translateY(22px);
       }
       100% {
         opacity: 1;
@@ -132,99 +138,99 @@
       }
     }
 
-    @keyframes slowKenBurns {
+    @keyframes slowZoom {
       0% {
-        transform: scale(1.03);
+        transform: scale(1.04);
       }
       50% {
         transform: scale(1.09);
       }
       100% {
-        transform: scale(1.03);
+        transform: scale(1.04);
       }
     }
 
-    @keyframes ambientFloat {
+    @keyframes floatGlow {
       0%, 100% {
-        transform: translate(0, 0) scale(1);
+        transform: translateY(0px) scale(1);
+        opacity: 0.22;
       }
       50% {
-        transform: translate(18px, -22px) scale(1.06);
+        transform: translateY(-16px) scale(1.06);
+        opacity: 0.34;
       }
-    }
-
-    @keyframes subtlePulseGlow {
-      0%, 100% {
-        box-shadow: 0 10px 25px -5px rgba(58, 128, 214, 0.32);
-      }
-      50% {
-        box-shadow: 0 14px 34px -3px rgba(58, 128, 214, 0.52);
-      }
-    }
-
-    .animate-hero-bg {
-      animation: slowKenBurns 24s ease-in-out infinite;
     }
 
     .animate-hero-1 {
-      opacity: 0;
-      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
     }
-
     .animate-hero-2 {
-      opacity: 0;
-      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
     }
-
     .animate-hero-3 {
-      opacity: 0;
-      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
     }
-
     .animate-hero-4 {
+      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+    }
+
+    .animate-bg-pan {
+      animation: slowZoom 22s ease-in-out infinite;
+    }
+
+    .animate-float-glow {
+      animation: floatGlow 9s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Utility Classes */
+    .reveal {
       opacity: 0;
-      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
-    .animate-ambient-float {
-      animation: ambientFloat 12s ease-in-out infinite;
-    }
-
-    .animate-ambient-float-delayed {
-      animation: ambientFloat 15s ease-in-out 3s infinite reverse;
-    }
-
-    .animate-cta-glow {
-      animation: subtlePulseGlow 3.5s ease-in-out infinite;
-    }
-
-    /* Scroll reveal classes */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal-on-scroll.is-visible {
+    .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
     .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.22s; }
-    .reveal-delay-3 { transition-delay: 0.34s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
 
-    /* Smooth image zoom inside squircle cards */
-    .squircle-card img {
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Image Subtle Hover Zoom inside Squircles */
+    .img-zoom {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .squircle-card:hover img {
+    .squircle-card:hover .img-zoom {
       transform: scale(1.045);
     }
 
-    /* Dropdown & Drawer entrance */
-    @keyframes popDown {
+    /* Nav Underline Micro-Animation */
+    .nav-link-anim {
+      position: relative;
+    }
+    .nav-link-anim::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #3A80D6;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link-anim:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Dropdown & Drawer Smooth Pop */
+    @keyframes popIn {
       0% {
         opacity: 0;
         transform: translateY(-8px) scale(0.97);
@@ -235,18 +241,15 @@
       }
     }
 
-    .animate-pop-down {
-      animation: popDown 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .animate-pop-in {
+      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .animate-hero-bg, .animate-hero-1, .animate-hero-2, .animate-hero-3, .animate-hero-4,
-      .animate-ambient-float, .animate-ambient-float-delayed, .animate-cta-glow {
+      .animate-hero-1, .animate-hero-2, .animate-hero-3, .animate-hero-4, .animate-bg-pan, .animate-float-glow {
         animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
       }
-      .reveal-on-scroll {
+      .reveal {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
@@ -261,12 +264,11 @@
   <!-- Strict layout: Logo & Name on LEFT | Empty CENTER | Links & Lang RIGHT -->
   <!-- ===================================================================== -->
   <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3">
-    <nav aria-label="Primary Navigation" class="liquid-glass max-w-7xl mx-auto rounded-[26px] px-4 sm:px-6 py-2.5 flex items-center justify-between">
+    <nav id="mainNavbar" aria-label="Primary Navigation" class="liquid-glass max-w-7xl mx-auto rounded-[26px] px-4 sm:px-6 py-2.5 flex items-center justify-between">
       
       <!-- LEFT SIDE ONLY: Official TPM Emblem + Church Name -->
       <a href="#home" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shadow-sm border border-tpmBlue/20 overflow-hidden transition-transform duration-300 group-hover:scale-105">
-          <!-- Uses uploaded TPM emblem with crisp inline SVG fallback matching the exact blue oval TPM monogram -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shadow-sm border border-tpmBlue/20 overflow-hidden transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
           <img
             src="image_824ae0.jpg"
             alt="The Pentecostal Mission (TPM) Emblem"
@@ -281,7 +283,7 @@
           </svg>
         </div>
         <div class="leading-tight">
-          <span data-i18n="churchName" class="block text-sm sm:text-base font-bold tracking-tight text-tpmNavy">
+          <span data-i18n="churchName" class="block text-sm sm:text-base font-bold tracking-tight text-tpmNavy group-hover:text-tpmBlue transition-colors">
             The Pentecostal Mission (TPM)
           </span>
           <span data-i18n="churchLocationSub" class="block text-[11px] sm:text-xs font-medium text-tpmBlue">
@@ -294,12 +296,12 @@
       <div class="flex items-center gap-2.5 sm:gap-4">
         <!-- Desktop Links (Visible on PC >= 1024px, hidden on Mobile & Tablet) -->
         <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-tpmNavy/85">
-          <a href="#home" data-i18n="navHome" class="hover:text-tpmBlue transition-colors py-1">Home</a>
-          <a href="#about" data-i18n="navAbout" class="hover:text-tpmBlue transition-colors py-1">About</a>
-          <a href="#scripture" data-i18n="navScripture" class="hover:text-tpmBlue transition-colors py-1">Scripture</a>
-          <a href="#services" data-i18n="navServices" class="hover:text-tpmBlue transition-colors py-1">Services</a>
-          <a href="#events" data-i18n="navEvents" class="hover:text-tpmBlue transition-colors py-1">Events</a>
-          <a href="#connect" data-i18n="navConnect" class="hover:text-tpmBlue transition-colors py-1">Connect</a>
+          <a href="#home" data-i18n="navHome" class="nav-link-anim hover:text-tpmBlue transition-colors py-1">Home</a>
+          <a href="#about" data-i18n="navAbout" class="nav-link-anim hover:text-tpmBlue transition-colors py-1">About</a>
+          <a href="#scripture" data-i18n="navScripture" class="nav-link-anim hover:text-tpmBlue transition-colors py-1">Scripture</a>
+          <a href="#services" data-i18n="navServices" class="nav-link-anim hover:text-tpmBlue transition-colors py-1">Services</a>
+          <a href="#events" data-i18n="navEvents" class="nav-link-anim hover:text-tpmBlue transition-colors py-1">Events</a>
+          <a href="#connect" data-i18n="navConnect" class="nav-link-anim hover:text-tpmBlue transition-colors py-1">Connect</a>
         </div>
 
         <!-- 9-Language Selector Dropdown Pill -->
@@ -311,7 +313,6 @@
             aria-expanded="false"
             class="pill-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-tpmBlue text-white text-xs sm:text-sm font-semibold shadow-sm hover:bg-tpmBlueDark focus:outline-none focus:ring-2 focus:ring-tpmBlue/40"
           >
-            <!-- Globe SVG Icon -->
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -326,7 +327,7 @@
           <div
             id="langMenu"
             role="listbox"
-            class="hidden absolute right-0 rtl:right-auto rtl:left-0 mt-2.5 w-48 rounded-[22px] liquid-glass p-1.5 shadow-xl z-50 border border-white/90"
+            class="hidden animate-pop-in absolute right-0 rtl:right-auto rtl:left-0 mt-2.5 w-48 rounded-[22px] liquid-glass p-1.5 shadow-xl z-50 border border-white/90"
           >
             <!-- Populated cleanly via JS -->
           </div>
@@ -340,10 +341,10 @@
           aria-expanded="false"
           class="lg:hidden pill-btn w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-tpmNavy border border-white/95 shadow-sm flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-tpmBlue/30"
         >
-          <svg id="menuIconOpen" class="w-5 h-5 text-tpmNavy" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg id="menuIconOpen" class="w-5 h-5 text-tpmNavy transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7.5h16M4 12h16M4 16.5h16" />
           </svg>
-          <svg id="menuIconClose" class="w-5 h-5 text-tpmNavy hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg id="menuIconClose" class="w-5 h-5 text-tpmNavy hidden transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -351,7 +352,7 @@
     </nav>
 
     <!-- Mobile & Tablet Liquid-Glass Squircle Menu Drawer (< 1024px only) -->
-    <div id="mobileDrawer" class="hidden lg:hidden max-w-7xl mx-auto mt-2.5 rounded-[26px] liquid-glass p-3.5 shadow-xl border border-white/90">
+    <div id="mobileDrawer" class="hidden animate-pop-in lg:hidden max-w-7xl mx-auto mt-2.5 rounded-[26px] liquid-glass p-3.5 shadow-xl border border-white/90">
       <div class="flex flex-col space-y-1 text-sm font-semibold text-tpmNavy">
         <a href="#home" data-i18n="navHome" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-tpmBlue/10 hover:text-tpmBlue transition-colors">Home</a>
         <a href="#about" data-i18n="navAbout" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-tpmBlue/10 hover:text-tpmBlue transition-colors">About</a>
@@ -367,22 +368,26 @@
   <!-- 2. FULL-WIDTH ATMOSPHERIC HERO SECTION (Symbolic Cross & Light Only)  -->
   <!-- ===================================================================== -->
   <section id="home" class="relative min-h-[86vh] flex items-center pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden bg-tpmNavyDeep">
-    <!-- Symbolic Sunlit Cross Stock Image (No people, no church building) -->
+    <!-- Symbolic Sunlit Cross Stock Image with Gentle Ken Burns Motion -->
     <img
       src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=2000&q=80"
       alt="Symbolic wooden cross illuminated by peaceful morning sky"
-      class="absolute inset-0 w-full h-full object-cover object-center opacity-55 animate-hero-bg"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-55 animate-bg-pan"
       onerror="this.style.display='none';"
     />
     <!-- Refined Deep Navy & Signature Blue Gradient Overlay for Legibility -->
     <div class="absolute inset-0 bg-gradient-to-r from-[#0E2744]/95 via-[#163A63]/85 to-[#163A63]/50"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-[#0E2744]/80 via-transparent to-[#0E2744]/40"></div>
 
+    <!-- Floating Ambient Light Orbs -->
+    <div class="animate-float-glow absolute top-1/4 right-1/4 w-72 h-72 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
+    <div class="animate-float-glow absolute bottom-1/4 left-1/3 w-80 h-80 rounded-full bg-tpmBlue/25 blur-3xl pointer-events-none" style="animation-delay: -4s;"></div>
+
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
       <div class="max-w-2xl">
         <!-- Subtle Glass Eyebrow Pill -->
         <div class="animate-hero-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-white/95 text-xs sm:text-sm font-medium mb-6">
-          <span class="w-2 h-2 rounded-full bg-sky-300"></span>
+          <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
           <span data-i18n="heroBadge">Welcome to Kingdom of Bahrain</span>
         </div>
 
@@ -399,7 +404,7 @@
           <a
             href="#services"
             data-i18n="btnJoinService"
-            class="pill-btn animate-cta-glow inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white text-sm sm:text-base font-semibold shadow-lg shadow-tpmBlue/30"
+            class="pill-btn inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white text-sm sm:text-base font-semibold shadow-lg shadow-tpmBlue/30"
           >
             Join a Service
           </a>
@@ -422,8 +427,8 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-16 sm:space-y-24">
 
       <!-- BLOCK 1: Text Left, Squircle Symbolic Bible Image Right -->
-      <div class="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <div class="lg:col-span-6 space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5 reveal">
           <span data-i18n="about1Tag" class="inline-block text-xs font-bold uppercase tracking-widest text-tpmBlue">
             Who We Are
           </span>
@@ -437,23 +442,22 @@
             <a
               href="#services"
               data-i18n="btnServiceTimes"
-              class="pill-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-tpmIce hover:bg-tpmBlue text-tpmNavy hover:text-white font-semibold text-sm border border-tpmBlue/20"
+              class="pill-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-tpmIce hover:bg-tpmBlue text-tpmNavy hover:text-white font-semibold text-sm border border-tpmBlue/20 group"
             >
               <span>Service Times</span>
-              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
           </div>
         </div>
 
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-6 reveal reveal-delay-1">
           <div class="squircle-card overflow-hidden bg-tpmIce border border-tpmBlue/15 shadow-lg aspect-[16/10] relative">
-            <!-- Symbolic Open Holy Bible on Wooden Table (No people, no church building) -->
             <img
               src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80"
               alt="Open Holy Bible resting in warm peaceful light"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover img-zoom"
               onerror="this.parentElement.classList.add('bg-gradient-to-br','from-tpmIce','to-blue-100'); this.style.display='none';"
             />
           </div>
@@ -461,20 +465,19 @@
       </div>
 
       <!-- BLOCK 2: Squircle Symbolic Candles/Cross Image Left, Text Right -->
-      <div class="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <div class="lg:col-span-6 order-2 lg:order-1">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1 reveal reveal-delay-1">
           <div class="squircle-card overflow-hidden bg-tpmIce border border-tpmBlue/15 shadow-lg aspect-[16/10] relative">
-            <!-- Symbolic Glowing Candles & Peaceful Light (No people, no church building) -->
             <img
               src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80"
               alt="Peaceful warm light symbolizing prayer and devotion"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover img-zoom"
               onerror="this.parentElement.classList.add('bg-gradient-to-br','from-tpmNavy','to-tpmBlue'); this.style.display='none';"
             />
           </div>
         </div>
 
-        <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+        <div class="lg:col-span-6 order-1 lg:order-2 space-y-5 reveal">
           <span data-i18n="about2Tag" class="inline-block text-xs font-bold uppercase tracking-widest text-tpmBlue">
             Faith &amp; Devotion
           </span>
@@ -488,10 +491,10 @@
             <a
               href="#connect"
               data-i18n="btnConnectUs"
-              class="pill-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white font-semibold text-sm shadow-md shadow-tpmBlue/20"
+              class="pill-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white font-semibold text-sm shadow-md shadow-tpmBlue/20 group"
             >
               <span>Connect With Us</span>
-              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
@@ -507,7 +510,7 @@
   <!-- ===================================================================== -->
   <section id="scripture" class="py-14 sm:py-20 bg-tpmIceSoft border-y border-tpmBlue/10">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
-      <div class="text-center mb-8">
+      <div class="text-center mb-8 reveal">
         <span data-i18n="scriptureTag" class="inline-block text-xs font-bold uppercase tracking-widest text-tpmBlue mb-2">
           Holy Scripture • KJV
         </span>
@@ -522,7 +525,7 @@
         tabindex="0"
         aria-roledescription="carousel"
         aria-label="King James Version Bible Verses"
-        class="reveal-on-scroll liquid-glass-ice squircle-card relative px-6 py-10 sm:px-14 sm:py-12 text-center select-none"
+        class="reveal reveal-delay-1 liquid-glass-ice squircle-card relative px-6 py-10 sm:px-14 sm:py-12 text-center select-none"
       >
         <!-- Subtle Pause Status Indicator Pill (Top Right) -->
         <div class="flex items-center justify-between mb-4">
@@ -588,11 +591,11 @@
   <!-- ===================================================================== -->
   <section id="services" class="py-16 sm:py-24 bg-tpmNavy text-white relative overflow-hidden">
     <!-- Subtle Ambient Blue Light Glow -->
-    <div class="animate-ambient-float absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tpmBlue/25 blur-3xl pointer-events-none"></div>
-    <div class="animate-ambient-float-delayed absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
+    <div class="animate-float-glow absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tpmBlue/25 blur-3xl pointer-events-none"></div>
+    <div class="animate-float-glow absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-400/15 blur-3xl pointer-events-none" style="animation-delay: -5s;"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
         <span data-i18n="servicesTag" class="inline-block text-xs font-bold uppercase tracking-widest text-sky-300 mb-2">
           Gather With Us
         </span>
@@ -604,89 +607,144 @@
         </p>
       </div>
 
-      <!-- Two Side-by-Side Frosted Squircle Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <!-- Balanced Two-Column Frosted Squircle Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
         
-        <!-- Card 1: Worship Service Timings (Clean editable placeholders) -->
-        <div class="reveal-on-scroll reveal-delay-1 liquid-glass-dark squircle-card p-7 sm:p-9 flex flex-col justify-between">
+        <!-- LEFT CARD (6 cols): Friday & Saturday Schedule -->
+        <div class="lg:col-span-6 reveal reveal-delay-1 liquid-glass-dark squircle-card p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-tpmBlue/30 border border-sky-300/30 flex items-center justify-center mb-6">
-              <svg class="w-6 h-6 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
-              </svg>
+            <div class="flex items-center gap-3.5 mb-6">
+              <div class="w-11 h-11 rounded-2xl bg-tpmBlue/30 border border-sky-300/30 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="scheduleCardTitle" class="text-xl sm:text-2xl font-bold text-white">
+                Weekly Prayer &amp; Worship Schedule
+              </h3>
             </div>
-            <h3 data-i18n="scheduleCardTitle" class="text-xl sm:text-2xl font-bold text-white mb-4">
-              Weekly Worship Schedule
-            </h3>
 
             <div class="space-y-4">
-              <div class="p-4 rounded-2xl bg-white/8 border border-white/10 flex items-center justify-between gap-4">
-                <div>
-                  <p data-i18n="fridayServiceTitle" class="font-semibold text-white text-sm sm:text-base">Friday Morning Worship</p>
-                  <p data-i18n="fridayServiceNote" class="text-xs text-sky-200/80">Main Congregation Service</p>
+              <!-- FRIDAY -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-white/8 border border-white/10 hover:bg-white/12 transition-colors">
+                <p data-i18n="dayFriday" class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">Friday</p>
+                <div class="space-y-2.5 text-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span data-i18n="friSlot1Title" class="font-medium text-white">Scripture School</span>
+                    <span dir="ltr" class="px-3 py-0.5 rounded-full bg-tpmBlue/80 text-white text-xs font-semibold">7:30 AM – 9:00 AM</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <span data-i18n="friSlot2Title" class="font-medium text-white">Devotional Service</span>
+                    <span dir="ltr" class="px-3 py-0.5 rounded-full bg-tpmBlue text-white text-xs font-semibold">9:00 AM – 12:00 PM</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <span data-i18n="friSlot3Title" class="font-medium text-white">Evening Devotional Service</span>
+                    <span dir="ltr" class="px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">6:30 PM – 9:00 PM</span>
+                  </div>
                 </div>
-                <span data-i18n="fridayServiceTime" class="px-3.5 py-1.5 rounded-full bg-tpmBlue text-white text-xs sm:text-sm font-semibold shrink-0">
-                  9:00 AM
-                </span>
               </div>
 
-              <div class="p-4 rounded-2xl bg-white/8 border border-white/10 flex items-center justify-between gap-4">
-                <div>
-                  <p data-i18n="sundayServiceTitle" class="font-semibold text-white text-sm sm:text-base">Sunday Evening Service</p>
-                  <p data-i18n="sundayServiceNote" class="text-xs text-sky-200/80">Prayer &amp; Bible Study</p>
+              <!-- SATURDAY -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-white/8 border border-white/10 hover:bg-white/12 transition-colors">
+                <p data-i18n="daySaturday" class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">Saturday</p>
+                <div class="space-y-2.5 text-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span data-i18n="satSlot1Title" class="font-medium text-white">Morning Praising</span>
+                    <span dir="ltr" class="px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">4:00 AM – 5:00 AM</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <span data-i18n="satSlot2Title" class="font-medium text-white">Fasting Prayer</span>
+                    <span dir="ltr" class="px-3 py-0.5 rounded-full bg-tpmBlue/80 text-white text-xs font-semibold">10:00 AM – 12:00 PM</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <span data-i18n="satSlot3Title" class="font-medium text-white">Evening Praising</span>
+                    <span dir="ltr" class="px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">5:30 PM – 6:30 PM</span>
+                  </div>
                 </div>
-                <span data-i18n="sundayServiceTime" class="px-3.5 py-1.5 rounded-full bg-white/15 text-sky-100 text-xs sm:text-sm font-semibold shrink-0">
-                  6:30 PM
-                </span>
               </div>
             </div>
           </div>
 
-          <p data-i18n="scheduleDisclaimer" class="text-xs text-sky-200/70 mt-6">
-            * Please call or email us at bah.ntc@gmail.com to confirm special gathering times.
+          <p data-i18n="scheduleDisclaimer" class="text-xs text-sky-200/75 mt-5">
+            * Please call or email us to confirm special gathering times.
           </p>
         </div>
 
-        <!-- Card 2: Exact Manama Location & Direct Contact -->
-        <div class="reveal-on-scroll reveal-delay-2 liquid-glass-dark squircle-card p-7 sm:p-9 flex flex-col justify-between">
+        <!-- RIGHT CARD (6 cols): Sunday, Tuesday & Thursday on TOP + Manama Location & Contact BELOW -->
+        <div class="lg:col-span-6 reveal reveal-delay-2 liquid-glass-dark squircle-card p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-tpmBlue/30 border border-sky-300/30 flex items-center justify-center mb-6">
-              <svg class="w-6 h-6 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
-                <circle cx="12" cy="11" r="2.5" />
-              </svg>
-            </div>
-            <h3 data-i18n="locationCardTitle" class="text-xl sm:text-2xl font-bold text-white mb-4">
-              Manama Sanctuary Location
-            </h3>
-
-            <div class="space-y-4 text-sky-100/90">
-              <div class="p-4 rounded-2xl bg-white/8 border border-white/10">
-                <p data-i18n="addressLabel" class="text-xs uppercase tracking-wider text-sky-300 font-semibold mb-1">Address</p>
-                <p class="text-base sm:text-lg font-semibold text-white">
-                  Villa 4, Rd 2801, Manama, Bahrain
-                </p>
+            <!-- TOP SECTION: Sunday, Tuesday & Thursday Prayer Timings -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+              <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10 hover:bg-white/12 transition-colors flex flex-col justify-between gap-2">
+                <div>
+                  <p data-i18n="daySunday" class="text-xs font-bold uppercase tracking-wider text-sky-300">Sunday</p>
+                  <p data-i18n="sunSlotTitle" class="font-semibold text-white text-sm mt-1">Bible Study</p>
+                </div>
+                <span dir="ltr" class="inline-block w-fit px-2.5 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">7:30 PM – 9:00 PM</span>
               </div>
 
-              <div class="p-4 rounded-2xl bg-white/8 border border-white/10">
-                <p data-i18n="phoneLabel" class="text-xs uppercase tracking-wider text-sky-300 font-semibold mb-1">Telephone &amp; Email</p>
-                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                  <a href="tel:+97317276852" dir="ltr" class="inline-block text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition-colors">
-                    +973 1727 6852
-                  </a>
-                  <span class="hidden sm:inline text-sky-300/50">•</span>
-                  <a href="mailto:bah.ntc@gmail.com" dir="ltr" class="inline-block text-sm sm:text-base font-medium text-sky-200 hover:text-white transition-colors">
-                    bah.ntc@gmail.com
-                  </a>
+              <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10 hover:bg-white/12 transition-colors flex flex-col justify-between gap-2">
+                <div>
+                  <p data-i18n="dayTuesday" class="text-xs font-bold uppercase tracking-wider text-sky-300">Tuesday</p>
+                  <p data-i18n="tueSlotTitle" class="font-semibold text-white text-sm mt-1">Youth Meeting</p>
+                </div>
+                <span dir="ltr" class="inline-block w-fit px-2.5 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">7:30 PM – 9:00 PM</span>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10 hover:bg-white/12 transition-colors flex flex-col justify-between gap-2">
+                <div>
+                  <p data-i18n="dayThursday" class="text-xs font-bold uppercase tracking-wider text-sky-300">Thursday</p>
+                  <p data-i18n="thuSlotTitle" class="font-semibold text-white text-sm mt-1">Tarry Meeting</p>
+                </div>
+                <span dir="ltr" class="inline-block w-fit px-2.5 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">7:30 PM – 9:00 PM</span>
+              </div>
+            </div>
+
+            <!-- BOTTOM SECTION: Manama Sanctuary Location -->
+            <div class="pt-5 border-t border-white/15">
+              <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-tpmBlue/30 border border-sky-300/30 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.5" />
+                  </svg>
+                </div>
+                <h3 data-i18n="locationCardTitle" class="text-lg sm:text-xl font-bold text-white">
+                  Manama Sanctuary Location
+                </h3>
+              </div>
+
+              <div class="space-y-3 text-sky-100/90">
+                <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10">
+                  <p data-i18n="addressLabel" class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold mb-0.5">Address</p>
+                  <p class="text-sm sm:text-base font-semibold text-white">
+                    Villa 4, Rd 2801, Manama, Bahrain
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10">
+                    <p data-i18n="phoneLabel" class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold mb-0.5">Telephone</p>
+                    <a href="tel:+97317276852" dir="ltr" class="inline-block text-sm sm:text-base font-semibold text-white hover:text-sky-300 transition-colors">
+                      +973 1727 6852
+                    </a>
+                  </div>
+
+                  <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10">
+                    <p data-i18n="emailLabel" class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold mb-0.5">Email</p>
+                    <a href="mailto:bah.ntc@gmail.com" dir="ltr" class="inline-block text-sm sm:text-base font-semibold text-white hover:text-sky-300 transition-colors break-all">
+                      bah.ntc@gmail.com
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="mt-6 flex flex-wrap gap-3">
+          <div class="mt-5 flex flex-wrap gap-3">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Villa+4,+Rd+2801,+Manama,+Bahrain"
+              href="https://maps.app.goo.gl/esmZ3B3TEZm93Af68"
               target="_blank"
               rel="noopener noreferrer"
               data-i18n="btnGetDirections"
@@ -700,12 +758,13 @@
 
             <a
               href="mailto:bah.ntc@gmail.com"
+              data-i18n="btnEmailUs"
               class="pill-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-tpmBlue hover:bg-tpmBlueDark text-white font-semibold text-sm shadow-md"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              <span data-i18n="btnEmail">Email Us</span>
+              <span>Email Us</span>
             </a>
           </div>
         </div>
@@ -719,7 +778,7 @@
   <!-- ===================================================================== -->
   <section id="events" class="py-16 sm:py-24 bg-white">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
         <span data-i18n="eventsTag" class="inline-block text-xs font-bold uppercase tracking-widest text-tpmBlue mb-2">
           Fellowship Calendar
         </span>
@@ -731,12 +790,12 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
         
         <!-- Event Card 1: New Year Service -->
-        <article class="reveal-on-scroll reveal-delay-1 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
+        <article class="reveal reveal-delay-1 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
               src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80"
               alt="Golden morning light over calm horizon"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover img-zoom"
               onerror="this.style.display='none';"
             />
             <span data-i18n="event1Badge" class="absolute top-3.5 left-3.5 rtl:left-auto rtl:right-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-tpmNavy text-xs font-bold shadow-sm">
@@ -762,12 +821,12 @@
         </article>
 
         <!-- Event Card 2: Special Gospel & Prayer Meeting -->
-        <article class="reveal-on-scroll reveal-delay-2 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
+        <article class="reveal reveal-delay-2 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
               src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=900&q=80"
               alt="Open Holy Bible illuminated softly"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover img-zoom"
               onerror="this.style.display='none';"
             />
             <span data-i18n="event2Badge" class="absolute top-3.5 left-3.5 rtl:left-auto rtl:right-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-tpmNavy text-xs font-bold shadow-sm">
@@ -794,12 +853,12 @@
         </article>
 
         <!-- Event Card 3: Family & Youth Fellowship -->
-        <article class="reveal-on-scroll reveal-delay-3 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
+        <article class="reveal reveal-delay-3 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
               src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=900&q=80"
               alt="Cross silhouette against clear blue sky"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover img-zoom"
               onerror="this.style.display='none';"
             />
             <span data-i18n="event3Badge" class="absolute top-3.5 left-3.5 rtl:left-auto rtl:right-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-tpmNavy text-xs font-bold shadow-sm">
@@ -834,7 +893,7 @@
   <!-- ===================================================================== -->
   <section id="connect" class="py-14 sm:py-20 bg-tpmIceSoft border-t border-tpmBlue/10">
     <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
-      <div class="reveal-on-scroll liquid-glass-ice squircle-card p-8 sm:p-12">
+      <div class="reveal liquid-glass-ice squircle-card p-8 sm:p-12">
         <span data-i18n="connectTag" class="inline-block text-xs font-bold uppercase tracking-widest text-tpmBlue mb-2">
           We Would Love to Hear From You
         </span>
@@ -842,7 +901,7 @@
           Stay Connected With TPM Bahrain
         </h2>
         <p data-i18n="connectSub" class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto mb-8">
-          Have a prayer request or a question after visiting our event stall? Reach out directly via email (bah.ntc@gmail.com), phone call, or visit us in Manama.
+          Have a prayer request or a question after visiting our event stall? Reach out directly via email, phone call, or visit us in Manama.
         </p>
 
         <!-- Action Pills -->
@@ -854,7 +913,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            <span data-i18n="btnEmailAction">Email bah.ntc@gmail.com</span>
+            <span data-i18n="btnSendEmail">Email: bah.ntc@gmail.com</span>
           </a>
 
           <a
@@ -869,7 +928,7 @@
           </a>
 
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Villa+4,+Rd+2801,+Manama,+Bahrain"
+            href="https://maps.app.goo.gl/esmZ3B3TEZm93Af68"
             target="_blank"
             rel="noopener noreferrer"
             class="pill-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-tpmIce text-tpmNavy font-semibold text-sm border border-tpmBlue/25 shadow-sm"
@@ -914,11 +973,34 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: 9-Language Live Translator & KJV Verse Carousel Logic     -->
+  <!-- JAVASCRIPT: Animations, 9-Language Translator & KJV Verse Carousel      -->
   <!-- ===================================================================== -->
   <script>
     // Set current year automatically
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // -----------------------------------------------------------------------
+    // 0. SCROLL REVEAL & NAVBAR ELEVATION ANIMATIONS
+    // -----------------------------------------------------------------------
+    const mainNavbar = document.getElementById('mainNavbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        mainNavbar.classList.add('scrolled');
+      } else {
+        mainNavbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
     // -----------------------------------------------------------------------
     // 1. KING JAMES VERSION (KJV) BIBLE VERSES (Strictly KJV)
@@ -957,7 +1039,6 @@
     const verseDotsContainer = document.getElementById('verseDots');
     const carouselPauseBadge = document.getElementById('carouselPauseBadge');
 
-    // Render pagination dots
     function renderVerseDots() {
       verseDotsContainer.innerHTML = '';
       kjvVerses.forEach((_, idx) => {
@@ -972,11 +1053,10 @@
       });
     }
 
-    // Smoothly display selected KJV verse
     function goToVerse(index) {
       currentVerseIndex = (index + kjvVerses.length) % kjvVerses.length;
       verseSlideContent.style.opacity = '0';
-      verseSlideContent.style.transform = 'translateY(6px)';
+      verseSlideContent.style.transform = 'translateY(8px)';
 
       setTimeout(() => {
         verseTextEl.textContent = kjvVerses[currentVerseIndex].text;
@@ -984,7 +1064,7 @@
         renderVerseDots();
         verseSlideContent.style.opacity = '1';
         verseSlideContent.style.transform = 'translateY(0)';
-      }, 200);
+      }, 220);
     }
 
     function startCarousel() {
@@ -1011,7 +1091,6 @@
       }
     }
 
-    // Pause on hover, touch, or keyboard focus; resume when leaving
     verseCarousel.addEventListener('mouseenter', () => setPausedState(true));
     verseCarousel.addEventListener('mouseleave', () => setPausedState(false));
     verseCarousel.addEventListener('touchstart', () => setPausedState(true), { passive: true });
@@ -1067,19 +1146,28 @@
         servicesTag: "Gather With Us",
         servicesHeading: "Worship Services & Location",
         servicesSub: "Join us in Manama for prayer, worship, and the ministry of God’s Word.",
-        scheduleCardTitle: "Weekly Worship Schedule",
-        fridayServiceTitle: "Friday Morning Worship",
-        fridayServiceNote: "Main Congregation Service",
-        fridayServiceTime: "9:00 AM",
-        sundayServiceTitle: "Sunday Evening Service",
-        sundayServiceNote: "Prayer & Bible Study",
-        sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* Please call or email us at bah.ntc@gmail.com to confirm special gathering times.",
+        scheduleCardTitle: "Weekly Prayer & Worship Schedule",
+        dayFriday: "Friday",
+        friSlot1Title: "Scripture School",
+        friSlot2Title: "Devotional Service",
+        friSlot3Title: "Evening Devotional Service",
+        daySaturday: "Saturday",
+        satSlot1Title: "Morning Praising",
+        satSlot2Title: "Fasting Prayer",
+        satSlot3Title: "Evening Praising",
+        daySunday: "Sunday",
+        sunSlotTitle: "Bible Study",
+        dayTuesday: "Tuesday",
+        tueSlotTitle: "Youth Meeting",
+        dayThursday: "Thursday",
+        thuSlotTitle: "Tarry Meeting",
+        scheduleDisclaimer: "* Please call or email us to confirm special gathering times.",
         locationCardTitle: "Manama Sanctuary Location",
         addressLabel: "Address",
-        phoneLabel: "Telephone & Email",
+        phoneLabel: "Telephone",
+        emailLabel: "Email",
         btnGetDirections: "Get Directions",
-        btnEmail: "Email එවන්න",
+        btnEmailUs: "Email Us",
         eventsTag: "Fellowship Calendar",
         eventsHeading: "Upcoming Events",
         event1Badge: "Special Service",
@@ -1094,8 +1182,8 @@
         comingSoonLabel: "Details Coming Soon",
         connectTag: "We Would Love to Hear From You",
         connectHeading: "Stay Connected With TPM Bahrain",
-        connectSub: "Have a prayer request or a question after visiting our event stall? Reach out directly via email (bah.ntc@gmail.com), phone call, or visit us in Manama.",
-        btnEmailAction: "Email bah.ntc@gmail.com",
+        connectSub: "Have a prayer request or a question after visiting our event stall? Reach out directly via email, phone call, or visit us in Manama.",
+        btnSendEmail: "Email: bah.ntc@gmail.com",
         btnOpenMap: "Google Maps",
         footerTitle: "The Pentecostal Mission (TPM) — Bahrain",
         footerCopy: "© 2026 The Pentecostal Mission (TPM). All rights reserved."
@@ -1127,19 +1215,28 @@
         servicesTag: "اجتمع معنا",
         servicesHeading: "أوقات العبادة والموقع",
         servicesSub: "انضم إلينا في المنامة للصلاة والعبادة وخدمة كلمة الله.",
-        scheduleCardTitle: "جدول العبادة الأسبوعي",
-        fridayServiceTitle: "عبادة صباح الجمعة",
-        fridayServiceNote: "الاجتماع العام الرئيسي",
-        fridayServiceTime: "9:00 صباحاً",
-        sundayServiceTitle: "اجتماع مساء الأحد",
-        sundayServiceNote: "صلاة ودراسة الكتاب المقدس",
-        sundayServiceTime: "6:30 مساءً",
-        scheduleDisclaimer: "* يرجى الاتصال أو مراسلتنا عبر البريد الإلكتروني bah.ntc@gmail.com لتأكيد أوقات الاجتماعات الخاصة.",
+        scheduleCardTitle: "جدول الصلاة والعبادة الأسبوعي",
+        dayFriday: "الجمعة",
+        friSlot1Title: "مدرسة الكتاب المقدس",
+        friSlot2Title: "الاجتماع الروحي الصباحي",
+        friSlot3Title: "الاجتماع الروحي المسائي",
+        daySaturday: "السبت",
+        satSlot1Title: "تسبيح الصباح",
+        satSlot2Title: "صلاة الصوم",
+        satSlot3Title: "تسبيح المساء",
+        daySunday: "الأحد",
+        sunSlotTitle: "دراسة الكتاب المقدس",
+        dayTuesday: "الثلاثاء",
+        tueSlotTitle: "اجتماع الشباب",
+        dayThursday: "الخميس",
+        thuSlotTitle: "اجتماع الانتظار والصلاة",
+        scheduleDisclaimer: "* يرجى الاتصال أو مراسلتنا عبر البريد الإلكتروني لتأكيد أوقات الاجتماعات الخاصة.",
         locationCardTitle: "موقع الكنيسة في المنامة",
         addressLabel: "العنوان",
-        phoneLabel: "الهاتف والبريد الإلكتروني",
+        phoneLabel: "الهاتف",
+        emailLabel: "البريد الإلكتروني",
         btnGetDirections: "الاتجاهات",
-        btnEmail: "راسلنا عبر البريد",
+        btnEmailUs: "راسلنا",
         eventsTag: "تقويم الاجتماعات",
         eventsHeading: "الفعاليات القادمة",
         event1Badge: "اجتماع خاص",
@@ -1154,8 +1251,8 @@
         comingSoonLabel: "التفاصيل قريباً",
         connectTag: "يسعدنا التواصل معك",
         connectHeading: "ابقَ على تواصل مع TPM البحرين",
-        connectSub: "هل لديك طلب صلاة أو استفسار بعد زيارتك لجناحنا في الفعالية؟ تواصل معنا مباشرة عبر البريد الإلكتروني (bah.ntc@gmail.com) أو الهاتف.",
-        btnEmailAction: "راسلنا: bah.ntc@gmail.com",
+        connectSub: "هل لديك طلب صلاة أو استفسار بعد زيارتك لجناحنا في الفعالية؟ تواصل معنا مباشرة عبر البريد الإلكتروني أو الهاتف.",
+        btnSendEmail: "البريد: bah.ntc@gmail.com",
         btnOpenMap: "خرائط جوجل",
         footerTitle: "الإرسالية الخمسينية (TPM) — البحرين",
         footerCopy: "© 2026 الإرسالية الخمسينية (TPM). جميع الحقوق محفوظة."
@@ -1176,30 +1273,39 @@
         btnConnectUs: "ഞങ്ങളുമായി ബന്ധപ്പെടുക",
         about1Tag: "ഞങ്ങൾ ആരാണ്",
         about1Title: "ദ പെന്തക്കോസ്ത് മിഷനിലേക്ക് സ്വാഗതം",
-        about1Body: "കർത്താവായ യേശുക്രിസ്തുവിലൂടെയുള്ള രക്ഷയുടെയും വിശുദ്ധിയുടെയും സമാധാനത്തിന്റെയും സുവിശേഷം അറിയിക്കുന്നതിനായി ബഹ്‌റൈനിലെ മനാമയിൽ പ്രവർത്തിക്കുന്ന ക്രിസ്തു കേന്ദ്രീകൃത സഭയാണ് ഞങ്ങൾ. നിങ്ങൾ ബഹ്‌റൈൻ സന്ദർശിക്കുന്നവരോ ആത്മീയ പ്രോത്സാഹനം തേടുന്നവരോ ആകട്ടെ, നിങ്ങളെ സ്നേഹപൂർവ്വം സ്വാഗതം ചെയ്യുന്നു.",
+        about1Body: "കർത്താവായ യേശുക്രിസ്തുവിലൂടെയുള്ള രക്ഷയുടെയും വിശുദ്ധിയുടെയും സമാധാനത്തിന്റെയും സുവിശേഷം അറിയിക്കുന്നതിനായി ബഹ്‌റൈനിലെ മനാമയിൽ പ്രവർത്തിക്കുന്ന ക്രിസ്തു കേന്ദ്രീകൃത സഭയാണ് ഞങ്ങൾ.",
         btnServiceTimes: "ആരാധന സമയങ്ങൾ",
         about2Tag: "വിശ്വാസവും പ്രാർത്ഥനയും",
         about2Title: "പ്രാർത്ഥനയിലും കൂട്ടായ്മയിലും അടിയുറച്ചത്",
-        about2Body: "വിശുദ്ധ തിരുവെഴുത്തുകളുടെ സത്യത്തിലും ആത്മാർത്ഥമായ പ്രാർത്ഥനയിലും സ്നേഹനിർഭരമായ കൂട്ടായ്മയിലുമാണ് ഞങ്ങളുടെ ശുശ്രൂഷ അടിയുറച്ചിരിക്കുന്നത്. പ്രാർത്ഥനാ സഹായത്തിനും ആത്മീയ മാർഗ്ഗനിർദ്ദേശത്തിനുമായി ഞങ്ങളെ ബന്ധപ്പെടുക.",
+        about2Body: "വിശുദ്ധ തിരുവെഴുത്തുകളുടെ സത്യത്തിലും ആത്മാർത്ഥമായ പ്രാർത്ഥനയിലും സ്നേഹനിർഭരമായ കൂട്ടായ്മയിലുമാണ് ഞങ്ങളുടെ ശുശ്രൂഷ അടിയുറച്ചിരിക്കുന്നത്.",
         scriptureTag: "വിശുദ്ധ ബൈബിൾ • KJV",
         scriptureHeading: "പ്രത്യാശയുടെയും വാഗ്ദാനത്തിന്റെയും വചനങ്ങൾ",
         pausedLabel: "താൽക്കാലികമായി നിർത്തി",
         servicesTag: "ഒരുമിച്ചു കൂടുക",
         servicesHeading: "ആരാധന സമയങ്ങളും സ്ഥലവും",
         servicesSub: "പ്രാർത്ഥനയ്ക്കും ആരാധനയ്ക്കും ദൈവവചന ശുശ്രൂഷയ്ക്കുമായി മനാമയിൽ ഞങ്ങളോടൊപ്പം ചേരുക.",
-        scheduleCardTitle: "പ്രതിവാര ആരാധന ക്രമം",
-        fridayServiceTitle: "വെള്ളിയാഴ്ച രാവിലെ ആരാധന",
-        fridayServiceNote: "പ്രധാന സഭാ ആരാധന",
-        fridayServiceTime: "9:00 AM",
-        sundayServiceTitle: "ഞായറാഴ്ച വൈകുന്നേരം യോഗം",
-        sundayServiceNote: "പ്രാർത്ഥനയും ബൈബിൾ പഠനവും",
-        sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* പ്രത്യേക യോഗങ്ങളുടെ സമയം ഉറപ്പുവരുത്താൻ ദയവായി വിളിക്കുകയോ bah.ntc@gmail.com എന്ന ഇമെയിലിൽ ബന്ധപ്പെടുകയോ ചെയ്യുക.",
+        scheduleCardTitle: "പ്രതിവാര പ്രാർത്ഥന & ആരാധന ക്രമം",
+        dayFriday: "വെള്ളിയാഴ്ച",
+        friSlot1Title: "സ്ക്രിപ്ചർ സ്കൂൾ",
+        friSlot2Title: "ഭക്തി ആരാധന",
+        friSlot3Title: "സായാഹ്ന ഭക്തി ആരാധന",
+        daySaturday: "ശനിയാഴ്ച",
+        satSlot1Title: "പ്രഭാത സ്തുതിപ്പ്",
+        satSlot2Title: "ഉപവാസ പ്രാർത്ഥന",
+        satSlot3Title: "സായാഹ്ന സ്തുതിപ്പ്",
+        daySunday: "ഞായറാഴ്ച",
+        sunSlotTitle: "ബൈബിൾ പഠനം",
+        dayTuesday: "ചൊവ്വാഴ്ച",
+        tueSlotTitle: "യുവജന യോഗം",
+        dayThursday: "വ്യാഴാഴ്ച",
+        thuSlotTitle: "കാത്തിരിപ്പ് യോഗം (Tarry Meeting)",
+        scheduleDisclaimer: "* പ്രത്യേക യോഗങ്ങളുടെ സമയം ഉറപ്പുവരുത്താൻ ദയവായി വിളിക്കുകയോ ഇമെയിൽ ചെയ്യുകയോ ചെയ്യുക.",
         locationCardTitle: "മനാമ ആരാധനാലയ വിലാസം",
         addressLabel: "വിലാസം",
-        phoneLabel: "ഫോൺ & ഇമെയിൽ",
+        phoneLabel: "ഫോൺ",
+        emailLabel: "ഇമെയിൽ",
         btnGetDirections: "വഴി കണ്ടെത്തുക",
-        btnEmail: "ഇമെയിൽ അയക്കുക",
+        btnEmailUs: "ഇമെയിൽ ചെയ്യുക",
         eventsTag: "സഭാ കലണ്ടർ",
         eventsHeading: "വരാനിരിക്കുന്ന പരിപാടികൾ",
         event1Badge: "പ്രത്യേക ആരാധന",
@@ -1214,8 +1320,8 @@
         comingSoonLabel: "വിവരങ്ങൾ ഉടൻ ലഭ്യമാകും",
         connectTag: "നിങ്ങളിൽ നിന്ന് കേൾക്കാൻ ഞങ്ങൾ ആഗ്രഹിക്കുന്നു",
         connectHeading: "TPM ബഹ്‌റൈനുമായി ബന്ധം പുലർത്തുക",
-        connectSub: "ഞങ്ങളുടെ സ്റ്റാൾ സന്ദർശിച്ച ശേഷം പ്രാർത്ഥനാ വിഷയങ്ങളോ സംശയങ്ങളോ ഉണ്ടോ? ഇമെയിൽ (bah.ntc@gmail.com) വഴിയോ ഫോൺ വഴിയോ നേരിട്ട് ബന്ധപ്പെടുക.",
-        btnEmailAction: "ഇമെയിൽ: bah.ntc@gmail.com",
+        connectSub: "ഞങ്ങളുടെ സ്റ്റാൾ സന്ദർശിച്ച ശേഷം പ്രാർത്ഥനാ വിഷയങ്ങളോ സംശയങ്ങളോ ഉണ്ടോ? ഇമെയിൽ വഴിയോ ഫോൺ വഴിയോ നേരിട്ട് ബന്ധപ്പെടുക.",
+        btnSendEmail: "ഇമെയിൽ: bah.ntc@gmail.com",
         btnOpenMap: "ഗൂഗിൾ മാപ്പ്",
         footerTitle: "ദ പെന്തക്കോസ്ത് മിഷൻ (TPM) — ബഹ്‌റൈൻ",
         footerCopy: "© 2026 ദ പെന്തക്കോസ്ത് മിഷൻ (TPM). എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം."
@@ -1240,26 +1346,35 @@
         btnServiceTimes: "आराधना का समय",
         about2Tag: "विश्वास और भक्ति",
         about2Title: "प्रार्थना और संगति में निहित",
-        about2Body: "हमारी सेवकाई पवित्र शास्त्र के अटल सत्य, सच्ची प्रार्थना और बहरीन में सभी देशों के लोगों के साथ प्रेमपूर्ण संगति पर आधारित है। प्रार्थना सहायता के लिए हमसे संपर्क करें।",
+        about2Body: "हमारी सेवकाई पवित्र शास्त्र के अटल सत्य, सच्ची प्रार्थना और बहरीन में सभी देशों के लोगों के साथ प्रेमपूर्ण संगति पर आधारित है।",
         scriptureTag: "पवित्र शास्त्र • KJV",
         scriptureHeading: "आशा और प्रतिज्ञा के वचन",
         pausedLabel: "रुका हुआ",
         servicesTag: "हमारे साथ एकत्र हों",
         servicesHeading: "आराधना सेवाएं और स्थान",
         servicesSub: "प्रार्थना, आराधना और परमेश्वर के वचन की सेवकाई के लिए मनामा में हमारे साथ जुड़ें।",
-        scheduleCardTitle: "साप्ताहिक आराधना समय-सारणी",
-        fridayServiceTitle: "शुक्रवार सुबह की आराधना",
-        fridayServiceNote: "मुख्य कलीसिया आराधना",
-        fridayServiceTime: "9:00 AM",
-        sundayServiceTitle: "रविवार शाम की सभा",
-        sundayServiceNote: "प्रार्थना और बाइबल अध्ययन",
-        sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* विशेष सभाओं के समय की पुष्टि के लिए कृपया कॉल या bah.ntc@gmail.com पर ईमेल करें।",
+        scheduleCardTitle: "साप्ताहिक प्रार्थना और आराधना समय-सारणी",
+        dayFriday: "शुक्रवार",
+        friSlot1Title: "स्क्रिप्चर स्कूल",
+        friSlot2Title: "भक्ति आराधना सेवा",
+        friSlot3Title: "संध्या भक्ति सेवा",
+        daySaturday: "शनिवार",
+        satSlot1Title: "प्रातः स्तुति",
+        satSlot2Title: "उपवास प्रार्थना",
+        satSlot3Title: "संध्या स्तुति",
+        daySunday: "रविवार",
+        sunSlotTitle: "बाइबल अध्ययन",
+        dayTuesday: "मंगलवार",
+        tueSlotTitle: "युवा सभा",
+        dayThursday: "गुरुवार",
+        thuSlotTitle: "प्रतीक्षा प्रार्थना सभा (Tarry Meeting)",
+        scheduleDisclaimer: "* विशेष सभाओं के समय की पुष्टि के लिए कृपया कॉल या ईमेल करें।",
         locationCardTitle: "मनामा आराधनालय का स्थान",
         addressLabel: "पता",
-        phoneLabel: "टेलीफोन और ईमेल",
+        phoneLabel: "टेलीफोन",
+        emailLabel: "ईमेल",
         btnGetDirections: "दिशा-निर्देश प्राप्त करें",
-        btnEmail: "इमेल गर्नुहोस्",
+        btnEmailUs: "ईमेल करें",
         eventsTag: "संगति कैलेंडर",
         eventsHeading: "आगामी कार्यक्रम",
         event1Badge: "विशेष आराधना",
@@ -1274,8 +1389,8 @@
         comingSoonLabel: "विवरण जल्द ही उपलब्ध होगा",
         connectTag: "हम आपसे जुड़ना चाहते हैं",
         connectHeading: "TPM बहरीन से जुड़े रहें",
-        connectSub: "हमारे स्टॉल पर आने के बाद कोई प्रार्थना निवेदन या प्रश्न है? ईमेल (bah.ntc@gmail.com) या फोन कॉल के माध्यम से सीधे संपर्क करें।",
-        btnEmailAction: "ईमेल: bah.ntc@gmail.com",
+        connectSub: "हमारे स्टॉल पर आने के बाद कोई प्रार्थना निवेदन या प्रश्न है? ईमेल या फोन कॉल के माध्यम से सीधे संपर्क करें।",
+        btnSendEmail: "ईमेल: bah.ntc@gmail.com",
         btnOpenMap: "गूगल मैप्स",
         footerTitle: "द पेंटेकोस्टल मिशन (TPM) — बहरीन",
         footerCopy: "© 2026 द पेंटेकोस्टल मिशन (TPM). सर्वाधिकार सुरक्षित।"
@@ -1307,19 +1422,28 @@
         servicesTag: "మాతో కలిసి రండి",
         servicesHeading: "ఆరాధన సమయాలు & చిరునామా",
         servicesSub: "ప్రార్థన, ఆరాధన మరియు దేవుని వాక్య పరిచర్య కోసం మనామాలో మాతో చేరండి.",
-        scheduleCardTitle: "వారపు ఆరాధన పట్టిక",
-        fridayServiceTitle: "శుక్రవారం ఉదయం ఆరాధన",
-        fridayServiceNote: "ప్రధాన సంఘ ఆరాధన",
-        fridayServiceTime: "9:00 AM",
-        sundayServiceTitle: "ఆదివారం సాయంత్రం కూడిక",
-        sundayServiceNote: "ప్రార్థన & బైబిల్ అధ్యయనం",
-        sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* ప్రత్యేక కూడికల సమయాలను నిర్ధారించుకోవడానికి దయచేసి కాల్ లేదా bah.ntc@gmail.com కు ఇమెయిల్ చేయండి.",
+        scheduleCardTitle: "వారపు ప్రార్థన & ఆరాధన పట్టిక",
+        dayFriday: "శుక్రవారం",
+        friSlot1Title: "స్క్రిప్చర్ స్కూల్",
+        friSlot2Title: "భక్తి ఆరాధన",
+        friSlot3Title: "సాయంత్రపు భక్తి ఆరాధన",
+        daySaturday: "శనివారం",
+        satSlot1Title: "ఉదయపు స్తుతి ఆరాధన",
+        satSlot2Title: "ఉపవాస ప్రార్థన",
+        satSlot3Title: "సాయంత్రపు స్తుతి ఆరాధన",
+        daySunday: "ఆదివారం",
+        sunSlotTitle: "బైబిల్ అధ్యయనం",
+        dayTuesday: "మంగళవారం",
+        tueSlotTitle: "యువజన కూడిక",
+        dayThursday: "గురువారం",
+        thuSlotTitle: "కనిపెట్టు ప్రార్థన (Tarry Meeting)",
+        scheduleDisclaimer: "* ప్రత్యేక కూడికల సమయాలను నిర్ధారించుకోవడానికి దయచేసి కాల్ లేదా ఇమెయిల్ చేయండి.",
         locationCardTitle: "మనామా ఆరాధన స్థలం",
         addressLabel: "చిరునామా",
-        phoneLabel: "ఫోన్ & ఇమెయిల్",
+        phoneLabel: "ఫోన్",
+        emailLabel: "ఇమెయిల్",
         btnGetDirections: "దిశలను పొందండి",
-        btnEmail: "ఇమెయిల్ పంపండి",
+        btnEmailUs: "ఇమెయిల్ చేయండి",
         eventsTag: "సహవాస క్యాలెండర్",
         eventsHeading: "రాబోయే కార్యక్రమాలు",
         event1Badge: "ప్రత్యేక ఆరాధన",
@@ -1334,8 +1458,8 @@
         comingSoonLabel: "వివరాలు త్వరలో అందుబాటులో ఉంటాయి",
         connectTag: "మీ నుండి వినడానికి మేము ఇష్టపడతాము",
         connectHeading: "TPM బహ్రెయిన్‌తో కనెక్ట్ అయి ఉండండి",
-        connectSub: "మా స్టాల్‌ను సందర్శించిన తర్వాత ప్రార్థన అభ్యర్థన లేదా సందేహం ఉందా? ఇమెయిల్ (bah.ntc@gmail.com) లేదా ఫోన్ ద్వారా నేరుగా సంప్రదించండి.",
-        btnEmailAction: "ఇమెయిల్: bah.ntc@gmail.com",
+        connectSub: "మా స్టాల్‌ను సందర్శించిన తర్వాత ప్రార్థన అభ్యర్థన లేదా సందేహం ఉందా? ఇమెయిల్ లేదా ఫోన్ ద్వారా నేరుగా సంప్రదించండి.",
+        btnSendEmail: "ఇమెయిల్: bah.ntc@gmail.com",
         btnOpenMap: "గూగుల్ మ్యాప్స్",
         footerTitle: "ది పెంతెకొస్తు మిషన్ (TPM) — బహ్రెయిన్",
         footerCopy: "© 2026 ది పెంతెకొస్తు మిషన్ (TPM). సర్వ హక్కులు ప్రత్యేకించబడినవి."
@@ -1367,19 +1491,28 @@
         servicesTag: "எங்களோடு கூடிவாருங்கள்",
         servicesHeading: "ஆராதனை நேரங்கள் & முகவரி",
         servicesSub: "ஜெபம், ஆராதனை மற்றும் தேவவசன ஊழியத்திற்காக மனாமாவில் எங்களோடு இணையுங்கள்.",
-        scheduleCardTitle: "வாராந்திர ஆராதனை அட்டவணை",
-        fridayServiceTitle: "வெள்ளிக்கிழமை காலை ஆராதனை",
-        fridayServiceNote: "முக்கிய சபை ஆராதனை",
-        fridayServiceTime: "9:00 AM",
-        sundayServiceTitle: "ஞாயிற்றுக்கிழமை மாலை கூட்டம்",
-        sundayServiceNote: "ஜெபம் & வேத பாடம்",
-        sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* சிறப்புக் கூட்டங்களின் நேரங்களை உறுதிப்படுத்த தொலைபேசி அல்லது bah.ntc@gmail.com என்ற மின்னஞ்சல் மூலம் தொடர்பு கொள்ளவும்.",
+        scheduleCardTitle: "வாராந்திர ஜெப & ஆராதனை அட்டவணை",
+        dayFriday: "வெள்ளிக்கிழமை",
+        friSlot1Title: "வேத பாடசாலை (Scripture School)",
+        friSlot2Title: "பக்தி ஆராதனை",
+        friSlot3Title: "மாலை பக்தி ஆராதனை",
+        daySaturday: "சனிக்கிழமை",
+        satSlot1Title: "காலை துதி ஆராதனை",
+        satSlot2Title: "உபவாச ஜெபம்",
+        satSlot3Title: "மாலை துதி ஆராதனை",
+        daySunday: "ஞாயிற்றுக்கிழமை",
+        sunSlotTitle: "வேத பாடம்",
+        dayTuesday: "செவ்வாய்க்கிழமை",
+        tueSlotTitle: "வாலிபர் கூட்டம்",
+        dayThursday: "வியாழக்கிழமை",
+        thuSlotTitle: "காத்திருப்பு ஜெபம் (Tarry Meeting)",
+        scheduleDisclaimer: "* சிறப்புக் கூட்டங்களின் நேரங்களை உறுதிப்படுத்த தொலைபேசி அல்லது மின்னஞ்சல் மூலம் தொடர்பு கொள்ளவும்.",
         locationCardTitle: "மனாமா ஆலய முகவரி",
         addressLabel: "முகவரி",
-        phoneLabel: "தொலைபேசி & மின்னஞ்சல்",
+        phoneLabel: "தொலைபேசி",
+        emailLabel: "மின்னஞ்சல்",
         btnGetDirections: "வழிகாட்டுதல் பெறுக",
-        btnEmail: "மின்னஞ்சல் அனுப்புக",
+        btnEmailUs: "மின்னஞ்சல் அனுப்பவும்",
         eventsTag: "நிகழ்வுகள் நாட்காட்டி",
         eventsHeading: "வரவிருக்கும் நிகழ்வுகள்",
         event1Badge: "சிறப்பு ஆராதனை",
@@ -1394,8 +1527,8 @@
         comingSoonLabel: "விவரங்கள் விரைவில்",
         connectTag: "உங்களுடன் பேச விரும்புகிறோம்",
         connectHeading: "TPM பஹ்ரைனுடன் இணைந்திருங்கள்",
-        connectSub: "எங்கள் அரங்கிற்கு வருகை தந்த பிறகு ஜெப விண்ணப்பம் அல்லது கேள்வி உள்ளதா? மின்னஞ்சல் (bah.ntc@gmail.com) அல்லது தொலைபேசி மூலம் நேரடியாகத் தொடர்பு கொள்ளவும்.",
-        btnEmailAction: "மின்னஞ்சல்: bah.ntc@gmail.com",
+        connectSub: "எங்கள் அரங்கிற்கு வருகை தந்த பிறகு ஜெப விண்ணப்பம் அல்லது கேள்வி உள்ளதா? மின்னஞ்சல் அல்லது தொலைபேசி மூலம் நேரடியாகத் தொடர்பு கொள்ளவும்.",
+        btnSendEmail: "மின்னஞ்சல்: bah.ntc@gmail.com",
         btnOpenMap: "கூகுள் மேப்ஸ்",
         footerTitle: "பெந்தெகொஸ்தே மிஷன் (TPM) — பஹ்ரைன்",
         footerCopy: "© 2026 பெந்தெகொஸ்தே மிஷன் (TPM). அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
@@ -1427,19 +1560,28 @@
         servicesTag: "ਸਾਡੇ ਨਾਲ ਇਕੱਠੇ ਹੋਵੋ",
         servicesHeading: "ਅਰਾਧਨਾ ਸੇਵਾਵਾਂ ਅਤੇ ਸਥਾਨ",
         servicesSub: "ਪ੍ਰਾਰਥਨਾ, ਅਰਾਧਨਾ ਅਤੇ ਪਰਮੇਸ਼ੁਰ ਦੇ ਬਚਨ ਦੀ ਸੇਵਕਾਈ ਲਈ ਮਨਾਮਾ ਵਿੱਚ ਸਾਡੇ ਨਾਲ ਜੁੜੋ।",
-        scheduleCardTitle: "ਹਫ਼ਤਾਵਾਰੀ ਅਰਾਧਨਾ ਸਮਾਂ-ਸਾਰਣੀ",
-        fridayServiceTitle: "ਸ਼ੁੱਕਰਵਾਰ ਸਵੇਰ ਦੀ ਅਰਾਧਨਾ",
-        fridayServiceNote: "ਮੁੱਖ ਕਲੀਸੀਆ ਸੇਵਾ",
-        fridayServiceTime: "9:00 AM",
-        sundayServiceTitle: "ਐਤਵਾਰ ਸ਼ਾਮ ਦੀ ਸਭਾ",
-        sundayServiceNote: "ਪ੍ਰਾਰਥਨਾ ਅਤੇ ਬਾਈਬਲ ਅਧਿਐਨ",
-        sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* ਵਿਸ਼ੇਸ਼ ਇਕੱਠਾਂ ਦੇ ਸਮੇਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਕਾਲ ਜਾਂ bah.ntc@gmail.com 'ਤੇ ਈਮੇਲ ਕਰੋ।",
+        scheduleCardTitle: "ਹਫ਼ਤਾਵਾਰੀ ਪ੍ਰਾਰਥਨਾ ਅਤੇ ਅਰਾਧਨਾ ਸਮਾਂ-ਸਾਰਣੀ",
+        dayFriday: "ਸ਼ੁੱਕਰਵਾਰ",
+        friSlot1Title: "ਸਕ੍ਰਿਪਚਰ ਸਕੂਲ",
+        friSlot2Title: "ਭਗਤੀ ਅਰਾਧਨਾ ਸੇਵਾ",
+        friSlot3Title: "ਸ਼ਾਮ ਦੀ ਭਗਤੀ ਸੇਵਾ",
+        daySaturday: "ਸ਼ਨੀਵਾਰ",
+        satSlot1Title: "ਸਵੇਰ ਦੀ ਉਸਤਤ",
+        satSlot2Title: "ਵਰਤ ਪ੍ਰਾਰਥਨਾ",
+        satSlot3Title: "ਸ਼ਾਮ ਦੀ ਉਸਤਤ",
+        daySunday: "ਐਤਵਾਰ",
+        sunSlotTitle: "ਬਾਈਬਲ ਅਧਿਐਨ",
+        dayTuesday: "ਮੰਗਲਵਾਰ",
+        tueSlotTitle: "ਨੌਜਵਾਨ ਸਭਾ",
+        dayThursday: "ਵੀਰਵਾਰ",
+        thuSlotTitle: "ਪ੍ਰਾਰਥਨਾ ਸਭਾ (Tarry Meeting)",
+        scheduleDisclaimer: "* ਵਿਸ਼ੇਸ਼ ਇਕੱਠਾਂ ਦੇ ਸਮੇਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਕਾਲ ਜਾਂ ਈਮੇਲ ਕਰੋ।",
         locationCardTitle: "ਮਨਾਮਾ ਅਰਾਧਨਾ ਸਥਾਨ",
         addressLabel: "ਪਤਾ",
-        phoneLabel: "ਟੈਲੀਫ਼ੋਨ ਅਤੇ ਈਮੇਲ",
+        phoneLabel: "ਟੈਲੀਫ਼ੋਨ",
+        emailLabel: "ਈਮੇਲ",
         btnGetDirections: "ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ ਲਓ",
-        btnEmail: "ਈਮੇਲ ਕਰੋ",
+        btnEmailUs: "ਈਮੇਲ ਕਰੋ",
         eventsTag: "ਸੰਗਤ ਕੈਲੰਡਰ",
         eventsHeading: "ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ",
         event1Badge: "ਵਿਸ਼ੇਸ਼ ਸੇਵਾ",
@@ -1454,8 +1596,8 @@
         comingSoonLabel: "ਵੇਰਵੇ ਜਲਦੀ ਆ ਰਹੇ ਹਨ",
         connectTag: "ਅਸੀਂ ਤੁਹਾਡੇ ਤੋਂ ਸੁਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ",
         connectHeading: "TPM ਬਹਿਰੀਨ ਨਾਲ ਜੁੜੇ ਰਹੋ",
-        connectSub: "ਸਾਡੇ ਸਟਾਲ 'ਤੇ ਆਉਣ ਤੋਂ ਬਾਅਦ ਕੋਈ ਪ੍ਰਾਰਥਨਾ ਬੇਨਤੀ ਜਾਂ ਸਵਾਲ ਹੈ? ਈਮੇਲ (bah.ntc@gmail.com) ਜਾਂ ਫ਼ੋਨ ਕਾਲ ਰਾਹੀਂ ਸਿੱਧਾ ਸੰਪਰਕ ਕਰੋ।",
-        btnEmailAction: "ਈਮੇਲ: bah.ntc@gmail.com",
+        connectSub: "ਸਾਡੇ ਸਟਾਲ 'ਤੇ ਆਉਣ ਤੋਂ ਬਾਅਦ ਕੋਈ ਪ੍ਰਾਰਥਨਾ ਬੇਨਤੀ ਜਾਂ ਸਵਾਲ ਹੈ? ਈਮੇਲ ਜਾਂ ਫ਼ੋਨ ਕਾਲ ਰਾਹੀਂ ਸਿੱਧਾ ਸੰਪਰਕ ਕਰੋ।",
+        btnSendEmail: "ਈਮੇਲ: bah.ntc@gmail.com",
         btnOpenMap: "ਗੂਗਲ ਮੈਪਸ",
         footerTitle: "ਦ ਪੈਂਟੇਕੋਸਟਲ ਮਿਸ਼ਨ (TPM) — ਬਹਿਰੀਨ",
         footerCopy: "© 2026 ਦ ਪੈਂਟੇਕੋਸਟਲ ਮਿਸ਼ਨ (TPM). ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"
@@ -1487,19 +1629,28 @@
         servicesTag: "हामीसँग भेला हुनुहोस्",
         servicesHeading: "आराधना सेवा र स्थान",
         servicesSub: "प्रार्थना, आराधना र परमेश्वरको वचनको सेवकाइको लागि मनामामा हामीसँग जोडिनुहोस्।",
-        scheduleCardTitle: "साप्ताहिक आराधना तालिका",
-        fridayServiceTitle: "शुक्रबार बिहानको आराधना",
-        fridayServiceNote: "मुख्य मण्डली सेवा",
-        fridayServiceTime: "9:00 AM",
-        sundayServiceTitle: "आइतबार साँझको सभा",
-        sundayServiceNote: "प्रार्थना र बाइबल अध्ययन",
-        sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* विशेष सभाहरूको समय पुष्टि गर्न कृपया फोन वा bah.ntc@gmail.com मा इमेल गर्नुहोस्।",
+        scheduleCardTitle: "साप्ताहिक प्रार्थना र आराधना तालिका",
+        dayFriday: "शुक्रबार",
+        friSlot1Title: "स्क्रिप्चर स्कूल",
+        friSlot2Title: "भक्ति आराधना सेवा",
+        friSlot3Title: "साँझको भक्ति सेवा",
+        daySaturday: "शनिबार",
+        satSlot1Title: "बिहानको स्तुति",
+        satSlot2Title: "उपवास प्रार्थना",
+        satSlot3Title: "साँझको स्तुति",
+        daySunday: "आइतबार",
+        sunSlotTitle: "बाइबल अध्ययन",
+        dayTuesday: "मंगलबार",
+        tueSlotTitle: "युवा सभा",
+        dayThursday: "बिहीबार",
+        thuSlotTitle: "प्रार्थना सभा (Tarry Meeting)",
+        scheduleDisclaimer: "* विशेष सभाहरूको समय पुष्टि गर्न कृपया फोन वा इमेल गर्नुहोस्।",
         locationCardTitle: "मनामा आराधना स्थान",
         addressLabel: "ठेगाना",
-        phoneLabel: "टेलिफोन र इमेल",
+        phoneLabel: "टेलिफोन",
+        emailLabel: "इमेल",
         btnGetDirections: "दिशा प्राप्त गर्नुहोस्",
-        btnEmail: "इमेल गर्नुहोस्",
+        btnEmailUs: "इमेल गर्नुहोस्",
         eventsTag: "सङ्गति पात्रो",
         eventsHeading: "आगामी कार्यक्रमहरू",
         event1Badge: "विशेष सेवा",
@@ -1514,8 +1665,8 @@
         comingSoonLabel: "विवरण चाँडै आउँदैछ",
         connectTag: "हामी तपाईंसँग जोडिन चाहन्छौं",
         connectHeading: "TPM बहराइनसँग जोडिनुहोस्",
-        connectSub: "हाम्रो स्टल भ्रमण गरेपछि कुनै प्रार्थना अनुरोध वा प्रश्न छ? इमेल (bah.ntc@gmail.com) वा फोन कलमार्फत सिधै सम्पर्क गर्नुहोस्।",
-        btnEmailAction: "इमेल: bah.ntc@gmail.com",
+        connectSub: "हाम्रो स्टल भ्रमण गरेपछि कुनै प्रार्थना अनुरोध वा प्रश्न छ? इमेल वा फोन कलमार्फत सिधै सम्पर्क गर्नुहोस्।",
+        btnSendEmail: "इमेल: bah.ntc@gmail.com",
         btnOpenMap: "गुगल म्याप्स",
         footerTitle: "द पेन्टेकोस्टल मिशन (TPM) — बहराइन",
         footerCopy: "© 2026 द पेन्टेकोस्टल मिशन (TPM). सर्वाधिकार सुरक्षित।"
@@ -1547,19 +1698,28 @@
         servicesTag: "අප සමඟ එක්වන්න",
         servicesHeading: "නමස්කාර සේවාවන් සහ ස්ථානය",
         servicesSub: "යාච්ඤාව, නමස්කාරය සහ දේව වචනයේ සේවය සඳහා මනාමා හිදී අප හා එක්වන්න.",
-        scheduleCardTitle: "සතිපතා නමස්කාර කාලසටහන",
-        fridayServiceTitle: "සිකුරාදා උදෑසන නමස්කාරය",
-        fridayServiceNote: "ප්‍රධාන සභා මෙහෙය",
-        fridayServiceTime: "9:00 AM",
-        sundayServiceTitle: "ඉරිදා සවස රැස්වීම",
-        sundayServiceNote: "යාච්ඤාව සහ බයිබල් අධ්‍යයනය",
-        sundayServiceTime: "6:30 PM",
-        scheduleDisclaimer: "* විශේෂ රැස්වීම් වේලාවන් තහවුරු කර ගැනීමට කරුණාකර අමතන්න හෝ bah.ntc@gmail.com වෙත විද්‍යුත් තැපෑලක් (Email) එවන්න.",
+        scheduleCardTitle: "සතිපතා යාච්ඤා සහ නමස්කාර කාලසටහන",
+        dayFriday: "සිකුරාදා",
+        friSlot1Title: "ශුද්ධ ලියවිලි පාසල (Scripture School)",
+        friSlot2Title: "භක්ති නමස්කාර මෙහෙය",
+        friSlot3Title: "සන්ධ්‍යා භක්ති මෙහෙය",
+        daySaturday: "සෙනසුරාදා",
+        satSlot1Title: "උදෑසන ප්‍රශංසා මෙහෙය",
+        satSlot2Title: "නිරාහාර යාච්ඤාව",
+        satSlot3Title: "සන්ධ්‍යා ප්‍රශංසා මෙහෙය",
+        daySunday: "ඉරිදා",
+        sunSlotTitle: "බයිබල් අධ්‍යයනය",
+        dayTuesday: "අඟහරුවාදා",
+        tueSlotTitle: "තරුණ රැස්වීම",
+        dayThursday: "බ්‍රහස්පතින්දා",
+        thuSlotTitle: "යාච්ඤා රැස්වීම (Tarry Meeting)",
+        scheduleDisclaimer: "* විශේෂ රැස්වීම් වේලාවන් තහවුරු කර ගැනීමට කරුණාකර අමතන්න හෝ විද්‍යුත් තැපෑලක් එවන්න.",
         locationCardTitle: "මනාමා නමස්කාර ස්ථානය",
         addressLabel: "ලිපිනය",
-        phoneLabel: "දුරකථන සහ විද්‍යුත් තැපෑල (Email)",
+        phoneLabel: "දුරකථන",
+        emailLabel: "විද්‍යුත් තැපෑල",
         btnGetDirections: "මාර්ගය ලබා ගන්න",
-        btnEmail: "Email එවන්න",
+        btnEmailUs: "විද්‍යුත් තැපෑල",
         eventsTag: "සහභාගිකම් දින දර්ශනය",
         eventsHeading: "ඉදිරි වැඩසටහන්",
         event1Badge: "විශේෂ මෙහෙය",
@@ -1574,8 +1734,8 @@
         comingSoonLabel: "විස්තර ළඟදීම",
         connectTag: "ඔබෙන් ඇසීමට අපි කැමැත්තෙමු",
         connectHeading: "TPM බහරේනය සමඟ සම්බන්ධව සිටින්න",
-        connectSub: "අපගේ ප්‍රදර්ශන කුටියට පැමිණීමෙන් පසු යාච්ඤා ඉල්ලීමක් හෝ ප්‍රශ්නයක් තිබේද? විද්‍යුත් තැපෑල (bah.ntc@gmail.com) හෝ දුරකථනයෙන් සෘජුවම සම්බන්ධ වන්න.",
-        btnEmailAction: "Email: bah.ntc@gmail.com",
+        connectSub: "අපගේ ප්‍රදර්ශන කුටියට පැමිණීමෙන් පසු යාච්ඤා ඉල්ලීමක් හෝ ප්‍රශ්නයක් තිබේද? විද්‍යුත් තැපෑල හෝ දුරකථනයෙන් සෘජුවම සම්බන්ධ වන්න.",
+        btnSendEmail: "විද්‍යුත් තැපෑල: bah.ntc@gmail.com",
         btnOpenMap: "ගූගල් සිතියම",
         footerTitle: "ද පෙන්තකොස්ත මිෂන් (TPM) — බහරේනය",
         footerCopy: "© 2026 ද පෙන්තකොස්ත මිෂන් (TPM). සියලුම හිමිකම් ඇවිරිණි."
@@ -1588,7 +1748,6 @@
     const langChevron = document.getElementById('langChevron');
     let activeLang = 'EN';
 
-    // Populate 9-Language Dropdown Items
     function buildLanguageMenu() {
       langMenu.innerHTML = '';
       languages.forEach((lang) => {
@@ -1614,12 +1773,10 @@
       const dict = translations[code] || translations.EN;
       activeLang = langObj.code;
 
-      // Update HTML lang & direction (RTL for Arabic, LTR for others)
       document.documentElement.lang = langObj.code.toLowerCase();
       document.documentElement.dir = langObj.dir;
       currentLangCodeEl.textContent = langObj.code;
 
-      // Translate all elements with data-i18n attribute
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) {
@@ -1634,7 +1791,6 @@
       const isHidden = langMenu.classList.contains('hidden');
       if (isHidden) {
         langMenu.classList.remove('hidden');
-        langMenu.classList.add('animate-pop-down');
         langToggleBtn.setAttribute('aria-expanded', 'true');
         langChevron.classList.add('rotate-180');
       } else {
@@ -1676,7 +1832,6 @@
       e.stopPropagation();
       const isClosed = mobileDrawer.classList.contains('hidden');
       mobileDrawer.classList.toggle('hidden');
-      if (isClosed) mobileDrawer.classList.add('animate-pop-down');
       menuIconOpen.classList.toggle('hidden', !isClosed);
       menuIconClose.classList.toggle('hidden', isClosed);
       mobileMenuBtn.setAttribute('aria-expanded', String(isClosed));
@@ -1687,7 +1842,6 @@
       link.addEventListener('click', closeMobileDrawer);
     });
 
-    // Close mobile drawer when tapping outside or switching languages
     document.addEventListener('click', (e) => {
       if (!mobileDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
         closeMobileDrawer();
@@ -1698,25 +1852,7 @@
       closeMobileDrawer();
     });
 
-    // Initialize default English UI & language menu
     buildLanguageMenu();
-
-    // IntersectionObserver for smooth scroll-reveal animations
-    const revealElements = document.querySelectorAll('.reveal-on-scroll');
-    if ('IntersectionObserver' in window) {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-      revealElements.forEach((el) => revealObserver.observe(el));
-    } else {
-      revealElements.forEach((el) => el.classList.add('is-visible'));
-    }
   </script>
 </body>
 </html>
