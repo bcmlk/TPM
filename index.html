@@ -349,12 +349,11 @@
 
   <!-- ===================================================================== -->
   <!-- 1. STICKY LIQUID-GLASS NAVIGATION BAR                                 -->
-  <!-- Strict layout: Logo & Name on LEFT | Empty CENTER | Links & Lang RIGHT -->
   <!-- ===================================================================== -->
   <header class="fixed top-0 inset-x-0 z-50 px-2.5 sm:px-6 pt-2.5 sm:pt-3">
     <nav id="mainNavbar" aria-label="Primary Navigation" class="liquid-glass max-w-7xl mx-auto rounded-[24px] sm:rounded-[26px] px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
-      
-      <!-- LEFT SIDE ONLY: Official TPM Emblem + Church Name (flex-1 min-w-0 prevents mobile overflow) -->
+
+      <!-- LEFT SIDE ONLY: Official TPM Emblem + Church Name -->
       <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shadow-sm border border-tpmBlue/20 overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
           <img
@@ -382,7 +381,6 @@
 
       <!-- RIGHT SIDE ONLY: Desktop Nav Links + Interactive 9-Language Switcher + Mobile/Tablet Circular Menu Toggle -->
       <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">
-        <!-- Desktop Links (Visible on PC >= 1024px, hidden on Mobile & Tablet) -->
         <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-tpmNavy/85">
           <a href="#home" data-i18n="navHome" class="nav-link-anim hover:text-tpmBlue transition-colors py-1">Home</a>
           <a href="#about" data-i18n="navAbout" class="nav-link-anim hover:text-tpmBlue transition-colors py-1">About</a>
@@ -411,17 +409,14 @@
             </svg>
           </button>
 
-          <!-- Liquid-Glass Dropdown Menu -->
           <div
             id="langMenu"
             role="listbox"
             class="hidden animate-pop-in absolute right-0 rtl:right-auto rtl:left-0 mt-2.5 w-48 rounded-[22px] liquid-glass p-1.5 shadow-xl z-50 border border-white/90"
-          >
-            <!-- Populated cleanly via JS -->
-          </div>
+          ></div>
         </div>
 
-        <!-- Mobile & Tablet Circular Frosted Menu Button (< 1024px only, hidden on PC) -->
+        <!-- Mobile & Tablet Circular Frosted Menu Button -->
         <button
           id="mobileMenuBtn"
           type="button"
@@ -439,7 +434,7 @@
       </div>
     </nav>
 
-    <!-- Mobile & Tablet Liquid-Glass Squircle Menu Drawer (< 1024px only) -->
+    <!-- Mobile & Tablet Liquid-Glass Squircle Menu Drawer -->
     <div id="mobileDrawer" class="hidden animate-pop-in lg:hidden max-w-7xl mx-auto mt-2.5 rounded-[24px] sm:rounded-[26px] liquid-glass p-3 sm:p-3.5 shadow-xl border border-white/90">
       <div class="flex flex-col space-y-1 text-sm font-semibold text-tpmNavy">
         <a href="#home" data-i18n="navHome" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-tpmBlue/10 hover:text-tpmBlue transition-colors">Home</a>
@@ -453,21 +448,18 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 2. FULL-WIDTH ATMOSPHERIC HERO SECTION (Symbolic Cross & Light Only)  -->
+  <!-- 2. FULL-WIDTH ATMOSPHERIC HERO SECTION                                -->
   <!-- ===================================================================== -->
   <section id="home" class="relative min-h-[86vh] flex items-center pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden bg-tpmNavyDeep">
-    <!-- Symbolic Sunlit Cross Stock Image with Gentle Ken Burns Motion -->
     <img
       src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=2000&q=80"
       alt="Symbolic wooden cross illuminated by peaceful morning sky"
       class="absolute inset-0 w-full h-full object-cover object-center opacity-55 animate-bg-pan"
       onerror="this.style.display='none';"
     />
-    <!-- Refined Deep Navy & Signature Blue Gradient Overlay for Legibility -->
     <div class="absolute inset-0 bg-gradient-to-r from-[#0E2744]/95 via-[#163A63]/85 to-[#163A63]/50"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-[#0E2744]/80 via-transparent to-[#0E2744]/40"></div>
 
-    <!-- Floating Ambient Light Orbs -->
     <div class="animate-float-glow absolute top-1/4 right-1/4 w-72 h-72 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
     <div class="animate-float-glow absolute bottom-1/4 left-1/3 w-80 h-80 rounded-full bg-tpmBlue/25 blur-3xl pointer-events-none" style="animation-delay: -4s;"></div>
 
@@ -481,7 +473,6 @@
           The Pentecostal Mission (TPM) — Manama, Kingdom of Bahrain. Sharing the timeless Gospel of Jesus Christ with grace, reverence, and love.
         </p>
 
-        <!-- Primary & Secondary Pill Buttons -->
         <div class="animate-hero-3 flex flex-wrap items-center gap-3.5">
           <a
             href="#services"
@@ -503,12 +494,12 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 3. ALTERNATING EDITORIAL BLOCKS (White & Ice-Blue Squircle Cards)     -->
+  <!-- 3. ALTERNATING EDITORIAL BLOCKS                                       -->
   <!-- ===================================================================== -->
   <section id="about" class="py-16 sm:py-24 bg-white">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-16 sm:space-y-24">
 
-      <!-- BLOCK 1: Text Left, Squircle Symbolic Bible Image Right -->
+      <!-- BLOCK 1 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-5 reveal">
           <span data-i18n="about1Tag" class="inline-block text-xs font-bold uppercase tracking-widest text-tpmBlue">
@@ -546,7 +537,7 @@
         </div>
       </div>
 
-      <!-- BLOCK 2: Squircle Symbolic Candles/Cross Image Left, Text Right -->
+      <!-- BLOCK 2 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 order-2 lg:order-1 reveal reveal-delay-1">
           <div class="squircle-card overflow-hidden bg-tpmIce border border-tpmBlue/15 shadow-lg aspect-[16/10] relative">
@@ -588,7 +579,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 4. INTERACTIVE KJV BIBLE VERSE CAROUSEL (Pause on Hover / Touch)      -->
+  <!-- 4. INTERACTIVE KJV BIBLE VERSE CAROUSEL                               -->
   <!-- ===================================================================== -->
   <section id="scripture" class="py-14 sm:py-20 bg-tpmIceSoft border-y border-tpmBlue/10">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
@@ -601,7 +592,6 @@
         </h2>
       </div>
 
-      <!-- Liquid-Glass Ice-Blue Squircle Carousel Container -->
       <div
         id="verseCarousel"
         tabindex="0"
@@ -609,7 +599,6 @@
         aria-label="King James Version Bible Verses"
         class="reveal reveal-delay-1 liquid-glass-ice squircle-card relative px-6 py-10 sm:px-14 sm:py-12 text-center select-none"
       >
-        <!-- Subtle Pause Status Indicator Pill (Top Right) -->
         <div class="flex items-center justify-between mb-4">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-tpmNavy/75 text-xs font-semibold border border-tpmBlue/15">
             <svg class="w-3.5 h-3.5 text-tpmBlue" fill="currentColor" viewBox="0 0 20 20">
@@ -627,7 +616,6 @@
           </span>
         </div>
 
-        <!-- Verse Text & Reference Display -->
         <div id="verseSlideContent" class="verse-fade min-h-[145px] sm:min-h-[125px] flex flex-col items-center justify-center max-w-3xl mx-auto px-4 sm:px-8">
           <blockquote id="verseText" class="text-lg sm:text-2xl font-medium text-tpmNavy leading-relaxed mb-4">
             “For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”
@@ -637,7 +625,6 @@
           </cite>
         </div>
 
-        <!-- Circular Liquid-Glass Prev / Next Controls -->
         <button
           id="prevVerseBtn"
           type="button"
@@ -660,19 +647,15 @@
           </svg>
         </button>
 
-        <!-- Pagination Dots -->
-        <div id="verseDots" class="flex items-center justify-center gap-2 mt-6" role="tablist" aria-label="Select Bible Verse">
-          <!-- Dots generated via JS -->
-        </div>
+        <div id="verseDots" class="flex items-center justify-center gap-2 mt-6" role="tablist" aria-label="Select Bible Verse"></div>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 5. WORSHIP SERVICES & BAHRAIN LOCATION BAND (Deep Navy Liquid Glass)  -->
+  <!-- 5. WORSHIP SERVICES & BAHRAIN LOCATION BAND                         -->
   <!-- ===================================================================== -->
   <section id="services" class="py-16 sm:py-24 bg-tpmNavy text-white relative overflow-hidden">
-    <!-- Subtle Ambient Blue Light Glow -->
     <div class="animate-float-glow absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tpmBlue/25 blur-3xl pointer-events-none"></div>
     <div class="animate-float-glow absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-400/15 blur-3xl pointer-events-none" style="animation-delay: -5s;"></div>
 
@@ -689,9 +672,8 @@
         </p>
       </div>
 
-      <!-- Balanced Two-Column Frosted Squircle Cards -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-        
+
         <!-- LEFT CARD (6 cols): Friday & Saturday Schedule -->
         <div class="lg:col-span-6 reveal reveal-delay-1 liquid-glass-dark squircle-card p-6 sm:p-8 flex flex-col justify-between">
           <div>
@@ -722,7 +704,7 @@
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
                     <span data-i18n="friSlot3Title" class="font-medium text-white">Evening Devotional Service</span>
-                    <span dir="ltr" class="px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">6:30 PM</span>
+                    <span dir="ltr" class="px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">6:45 PM</span>
                   </div>
                 </div>
               </div>
@@ -807,18 +789,27 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10">
-                    <p data-i18n="phoneLabel" class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold mb-0.5">Telephone</p>
+                    <p data-i18n="phoneLabel" class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold mb-1">Telephone</p>
                     <a href="tel:+97317276852" dir="ltr" class="inline-block text-sm sm:text-base font-semibold text-white hover:text-sky-300 transition-colors">
                       +973 1727 6852
                     </a>
                   </div>
 
                   <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10">
-                    <p data-i18n="emailLabel" class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold mb-0.5">Email</p>
-                    <a href="mailto:bah.ntc@gmail.com" dir="ltr" class="inline-block text-sm sm:text-base font-semibold text-white hover:text-sky-300 transition-colors break-all">
-                      bah.ntc@gmail.com
-                    </a>
+                    <p data-i18n="phoneMobileLabel" class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold mb-1">Mobile</p>
+                    <div class="flex flex-col gap-1">
+                      <a href="tel:+97363330444" dir="ltr" class="inline-block text-sm sm:text-base font-semibold text-white hover:text-sky-300 transition-colors">
+                        +973 6333 0444
+                      </a>
+                    </div>
                   </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white/8 border border-white/10">
+                  <p data-i18n="emailLabel" class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold mb-0.5">Email</p>
+                  <a href="mailto:bah.ntc@gmail.com" dir="ltr" class="inline-block text-sm sm:text-base font-semibold text-white hover:text-sky-300 transition-colors break-all">
+                    bah.ntc@gmail.com
+                  </a>
                 </div>
               </div>
             </div>
@@ -856,7 +847,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 6. UPCOMING EVENTS (3 Squircle Cards — Symbolic Christian Imagery)    -->
+  <!-- 6. UPCOMING EVENTS                                                  -->
   <!-- ===================================================================== -->
   <section id="events" class="py-16 sm:py-24 bg-white">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -870,8 +861,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        
-        <!-- Event Card 1: New Year Service -->
         <article class="reveal reveal-delay-1 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
@@ -902,7 +891,6 @@
           </div>
         </article>
 
-        <!-- Event Card 2: Special Gospel & Prayer Meeting -->
         <article class="reveal reveal-delay-2 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
@@ -934,7 +922,6 @@
           </div>
         </article>
 
-        <!-- Event Card 3: Youth Fellowship -->
         <article class="reveal reveal-delay-3 squircle-card bg-tpmIceSoft border border-tpmBlue/15 overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-tpmIce overflow-hidden relative">
             <img
@@ -965,7 +952,6 @@
             </div>
           </div>
         </article>
-
       </div>
     </div>
   </section>
@@ -986,7 +972,6 @@
           Have a prayer request or a question after visiting our event stall? Reach out directly via email, phone call, or visit us in Manama.
         </p>
 
-        <!-- Action Pills -->
         <div class="flex flex-wrap items-center justify-center gap-3.5">
           <a
             href="mailto:bah.ntc@gmail.com"
@@ -1007,6 +992,17 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
             <span>+973 1727 6852</span>
+          </a>
+
+          <a
+            href="tel:+97363330444"
+            dir="ltr"
+            class="pill-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-tpmIce text-tpmNavy font-semibold text-sm border border-tpmBlue/25 shadow-sm"
+          >
+            <svg class="w-4 h-4 text-tpmBlue" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span>+973 6333 0444</span>
           </a>
 
           <a
@@ -1058,12 +1054,8 @@
   <!-- JAVASCRIPT: Splash Screen, Animations, 9-Lang & KJV Verse Carousel  -->
   <!-- ===================================================================== -->
   <script>
-    // Set current year automatically
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
 
-    // -----------------------------------------------------------------------
-    // 0. KING JAMES VERSION (KJV) BIBLE VERSES (5 Verses)
-    // -----------------------------------------------------------------------
     const kjvVerses = [
       {
         text: "“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”",
@@ -1087,7 +1079,6 @@
       }
     ];
 
-    // Pick a random verse on each page open/reopen without repeating the last shown index
     function getNextRandomVerseIndex() {
       const storageKey = 'tpm_last_splash_verse_idx';
       let lastIdx = -1;
@@ -1112,7 +1103,6 @@
     document.getElementById('splashVerseText').textContent = kjvVerses[initialSplashIdx].text;
     document.getElementById('splashVerseRef').textContent = kjvVerses[initialSplashIdx].ref;
 
-    // 2-Second Loading Screen Dismissal
     const splashScreen = document.getElementById('splashScreen');
     function hideSplashScreen() {
       if (!splashScreen || splashScreen.classList.contains('splash-hide')) return;
@@ -1128,15 +1118,11 @@
     const splashDuration = prefersReducedMotion ? 500 : 3500;
     const splashTimeout = setTimeout(hideSplashScreen, splashDuration);
 
-    // Allow tap/click on splash screen to skip early if desired
     splashScreen.addEventListener('click', () => {
       clearTimeout(splashTimeout);
       hideSplashScreen();
     });
 
-    // -----------------------------------------------------------------------
-    // 1. SCROLL REVEAL & NAVBAR ELEVATION ANIMATIONS
-    // -----------------------------------------------------------------------
     const mainNavbar = document.getElementById('mainNavbar');
     window.addEventListener('scroll', () => {
       if (window.scrollY > 24) {
@@ -1157,9 +1143,6 @@
 
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-    // -----------------------------------------------------------------------
-    // 2. SCRIPTURE CAROUSEL CONTROLS
-    // -----------------------------------------------------------------------
     let currentVerseIndex = initialSplashIdx;
     let isCarouselPaused = false;
     let carouselTimer = null;
@@ -1237,9 +1220,6 @@
     renderVerseDots();
     startCarousel();
 
-    // -----------------------------------------------------------------------
-    // 3. 9-LANGUAGE TRANSLATION SYSTEM (EN, AR, ML, HI, TE, TA, PA, NE, SI)
-    // -----------------------------------------------------------------------
     const languages = [
       { code: 'EN', label: 'English (EN)', dir: 'ltr' },
       { code: 'AR', label: 'العربية (AR)', dir: 'rtl' },
@@ -1301,6 +1281,7 @@
         locationCardTitle: "Manama Sanctuary Location",
         addressLabel: "Address",
         phoneLabel: "Telephone",
+        phoneMobileLabel: "Telephone / Mobile",
         emailLabel: "Email",
         btnGetDirections: "Get Directions",
         btnEmailUs: "Email Us",
@@ -1372,6 +1353,7 @@
         locationCardTitle: "موقع الكنيسة في المنامة",
         addressLabel: "العنوان",
         phoneLabel: "الهاتف",
+        phoneMobileLabel: "الهاتف / الجوال",
         emailLabel: "البريد الإلكتروني",
         btnGetDirections: "الاتجاهات",
         btnEmailUs: "راسلنا",
@@ -1443,6 +1425,7 @@
         locationCardTitle: "മനാമ ആരാധനാലയ വിലാസം",
         addressLabel: "വിലാസം",
         phoneLabel: "ഫോൺ",
+        phoneMobileLabel: "ഫോൺ / മൊബൈൽ",
         emailLabel: "ഇമെയിൽ",
         btnGetDirections: "വഴി കണ്ടെത്തുക",
         btnEmailUs: "ഇമെയിൽ ചെയ്യുക",
@@ -1514,6 +1497,7 @@
         locationCardTitle: "मनामा आराधनालय का स्थान",
         addressLabel: "पता",
         phoneLabel: "टेलीफोन",
+        phoneMobileLabel: "टेलीफोन / मोबाइल",
         emailLabel: "ईमेल",
         btnGetDirections: "दिशा-निर्देश प्राप्त करें",
         btnEmailUs: "ईमेल करें",
@@ -1575,7 +1559,7 @@
         satSlot1Title: "ఉదయపు స్తుతి ఆరాధన",
         satSlot2Title: "ఉపవాస ప్రార్థన",
         satSlot3Title: "సాయంత్రపు స్తుతి ఆరాధన",
-        daySunday: "ஆదివారం",
+        daySunday: "ఆదివారం",
         sunSlotTitle: "బైబిల్ అధ్యయనం",
         dayTuesday: "మంగళవారం",
         tueSlotTitle: "యువజన కూడిక",
@@ -1585,6 +1569,7 @@
         locationCardTitle: "మనామా ఆరాధన స్థలం",
         addressLabel: "చిరునామా",
         phoneLabel: "ఫోన్",
+        phoneMobileLabel: "ఫోన్ / మొబైల్",
         emailLabel: "ఇమెయిల్",
         btnGetDirections: "దిశలను పొందండి",
         btnEmailUs: "ఇమెయిల్ చేయండి",
@@ -1656,6 +1641,7 @@
         locationCardTitle: "மனாமா ஆலய முகவரி",
         addressLabel: "முகவரி",
         phoneLabel: "தொலைபேசி",
+        phoneMobileLabel: "தொலைபேசி / மொபைல்",
         emailLabel: "மின்னஞ்சல்",
         btnGetDirections: "வழிகாட்டுதல் பெறுக",
         btnEmailUs: "மின்னஞ்சல் அனுப்பவும்",
@@ -1727,6 +1713,7 @@
         locationCardTitle: "ਮਨਾਮਾ ਅਰਾਧਨਾ ਸਥਾਨ",
         addressLabel: "ਪਤਾ",
         phoneLabel: "ਟੈਲੀਫ਼ੋਨ",
+        phoneMobileLabel: "ਟੈਲੀਫ਼ੋਨ / ਮੋਬਾਈਲ",
         emailLabel: "ਈਮੇਲ",
         btnGetDirections: "ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ ਲਓ",
         btnEmailUs: "ਈਮੇਲ ਕਰੋ",
@@ -1798,6 +1785,7 @@
         locationCardTitle: "मनामा आराधना स्थान",
         addressLabel: "ठेगाना",
         phoneLabel: "टेलिफोन",
+        phoneMobileLabel: "टेलिफोन / मोबाइल",
         emailLabel: "इमेल",
         btnGetDirections: "दिशा प्राप्त गर्नुहोस्",
         btnEmailUs: "इमेल गर्नुहोस्",
@@ -1844,7 +1832,7 @@
         about2Tag: "ඇදහිල්ල සහ භක්තිය",
         about2Title: "යාච්ඤාව සහ සහභාගිකම තුළ මුල් බැස ඇත",
         about2Body: "අපගේ සේවය ශුද්ධ ලියවිල්ලේ නොවෙනස්වන සත්‍යය, අවංක යාච්ඤාව සහ බහරේනයේ සියලු ජාතීන් සමඟ ඇති ප්‍රේමණීය සහභාගිකම මත පදනම් වේ.",
-        scriptureTag: "ශුද්ධ බයිබලය • KJV",
+        scriptureTag: "ශුද්ධ ලියවිල්ල • KJV",
         scriptureHeading: "බලාපොරොත්තුවේ සහ පොරොන්දුවේ වචන",
         pausedLabel: "නතර කර ඇත",
         servicesTag: "අප සමඟ එක්වන්න",
@@ -1869,6 +1857,7 @@
         locationCardTitle: "මනාමා නමස්කාර ස්ථානය",
         addressLabel: "ලිපිනය",
         phoneLabel: "දුරකථන",
+        phoneMobileLabel: "දුරකථන / ජංගම",
         emailLabel: "විද්‍යුත් තැපෑල",
         btnGetDirections: "මාර්ගය ලබා ගන්න",
         btnEmailUs: "විද්‍යුත් තැපෑල",
@@ -1967,7 +1956,6 @@
       }
     });
 
-    // Mobile Menu Drawer Toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
     const menuIconOpen = document.getElementById('menuIconOpen');
